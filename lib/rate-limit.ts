@@ -7,6 +7,18 @@
  */
 
 import prisma from "@/lib/prisma";
+import { headers } from "next/headers";
+
+/**
+ * Best-effort client IP for rate-limit keys. On Vercel, x-forwarded-for is set
+ * by the platform and its first entry is the real client address.
+ */
+export async function getClientIp(): Promise<string> {
+    const h = await headers();
+    const forwarded = h.get("x-forwarded-for");
+    if (forwarded) return forwarded.split(",")[0].trim();
+    return h.get("x-real-ip") ?? "unknown";
+}
 
 /**
  * Check if a request is allowed under the rate limit, recording this attempt if so.

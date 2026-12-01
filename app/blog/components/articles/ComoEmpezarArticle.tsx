@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Youtube, Target, Hammer, Users, BookOpen, ShoppingBag } from 'lucide-react';
 import ShareButtons from '../ShareButtons';
 import ProductRecommendation from '../ProductRecommendation';
+import { SITE_URL } from '@/lib/site';
 
 export default function ComoEmpezarArticle({ post }: { post: any }) {
     return (
@@ -108,7 +109,7 @@ export default function ComoEmpezarArticle({ post }: { post: any }) {
 
                 {/* Share */}
                 <div className="pt-8 border-t border-neutral-200 lg:hidden text-center">
-                    <ShareButtons title={post.title} url={`${process.env.NEXT_PUBLIC_APP_URL || 'https://saosinishop.com'}/blog/${post.slug}`} />
+                    <ShareButtons title={post.title} url={`${SITE_URL}/blog/${post.slug}`} />
                 </div>
             </div>
         </div>

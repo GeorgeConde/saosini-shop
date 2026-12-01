@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site';
 import prisma from '@/lib/prisma';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const baseUrl = process.env.NEXTAUTH_URL || 'https://saosinicuyes.com';
+    const baseUrl = SITE_URL;
 
     // Fetch all products
     const products = await prisma.product.findMany({

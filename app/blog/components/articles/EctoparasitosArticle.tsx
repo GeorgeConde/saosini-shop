@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { AlertTriangle, ShieldCheck, CheckCircle2, Bug, SprayCan, Repeat, Eye, AlertCircle } from 'lucide-react';
 import ShareButtons from '../ShareButtons';
+import { SITE_URL } from '@/lib/site';
 
 export default function EctoparasitosArticle({ post }: { post: any }) {
     return (
@@ -162,7 +163,7 @@ export default function EctoparasitosArticle({ post }: { post: any }) {
 
                     {/* Share */}
                     <div className="pt-8 border-t border-neutral-200 lg:hidden text-center">
-                        <ShareButtons title={post.title} url={`${process.env.NEXT_PUBLIC_APP_URL || 'https://saosinishop.com'}/blog/${post.slug}`} />
+                        <ShareButtons title={post.title} url={`${SITE_URL}/blog/${post.slug}`} />
                     </div>
                 </div>
             </div>

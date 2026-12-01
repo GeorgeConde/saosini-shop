@@ -7,6 +7,7 @@ import { Metadata } from 'next';
 import { renderPostContent } from '@/lib/sanitize-content';
 import ShareButtons from '../components/ShareButtons';
 import { renderCustomArticle } from '../components/ContentRegistry';
+import { SITE_URL } from '@/lib/site';
 
 // Embedding JSON as a <script> body is safe against script-tag breakout as
 // long as literal "</" sequences are escaped first.
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         return { title: 'Artículo no encontrado' };
     }
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://saosinicuyes.com';
+    const appUrl = SITE_URL;
     const canonicalUrl = `${appUrl}/blog/${post.slug}`;
 
     return {
@@ -72,7 +73,7 @@ export default async function BlogPostPage({ params }: Props) {
 
     const renderedContent = customArticle ? '' : renderPostContent(post.content);
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://saosinicuyes.com';
+    const appUrl = SITE_URL;
     const canonicalUrl = `${appUrl}/blog/${post.slug}`;
 
     const jsonLd = {
@@ -163,7 +164,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <div className="hidden lg:block w-24 shrink-0">
                         <div className="sticky top-24 flex flex-col items-center gap-8">
                             <span className="text-neutral-400 text-xs font-bold uppercase tracking-widest -rotate-90 py-8">Compartir</span>
-                            <ShareButtons url={`${process.env.NEXT_PUBLIC_APP_URL}/blog/${post.slug}`} title={post.title} />
+                            <ShareButtons url={`${SITE_URL}/blog/${post.slug}`} title={post.title} />
                         </div>
                     </div>
 
@@ -257,7 +258,7 @@ export default async function BlogPostPage({ params }: Props) {
                                 {/* Share Section */}
                                 <div className="mt-12 pt-8 border-t border-neutral-200 lg:hidden">
                                     <h4 className="text-sm font-bold text-neutral-600 uppercase tracking-wider mb-4">Compartir artículo</h4>
-                                    <ShareButtons title={post.title} url={`${process.env.NEXT_PUBLIC_APP_URL || 'https://saosinishop.com'}/blog/${post.slug}`} />
+                                    <ShareButtons title={post.title} url={`${SITE_URL}/blog/${post.slug}`} />
                                 </div>
                             </div>
                         )}

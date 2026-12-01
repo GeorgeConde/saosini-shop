@@ -7,6 +7,7 @@ import RelatedProducts from '@/components/product/RelatedProducts';
 import ProductCard from '@/components/ui/ProductCard';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
     const { slug } = await params;
@@ -148,10 +149,10 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                             <div className="flex items-center text-sm">
                                 <span className="font-bold text-neutral-900 w-24">Compartir:</span>
                                 <div className="flex items-center space-x-4 text-neutral-400">
-                                    <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://saosinicuyes.com/catalogo/${product.slug}`)}`} target="_blank" rel="noopener noreferrer" title="Compartir en Facebook">
+                                    <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${SITE_URL}/catalogo/${product.slug}`)}`} target="_blank" rel="noopener noreferrer" title="Compartir en Facebook">
                                         <Facebook className="w-4 h-4 hover:text-blue-600 cursor-pointer transition-colors" />
                                     </a>
-                                    <a href={`https://wa.me/?text=${encodeURIComponent(`${product.name} - https://saosinicuyes.com/catalogo/${product.slug}`)}`} target="_blank" rel="noopener noreferrer" title="Compartir por WhatsApp">
+                                    <a href={`https://wa.me/?text=${encodeURIComponent(`${product.name} - ${SITE_URL}/catalogo/${product.slug}`)}`} target="_blank" rel="noopener noreferrer" title="Compartir por WhatsApp">
                                         <Share2 className="w-4 h-4 hover:text-green-500 cursor-pointer transition-colors" />
                                     </a>
                                 </div>

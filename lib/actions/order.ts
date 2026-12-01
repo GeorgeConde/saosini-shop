@@ -7,11 +7,14 @@ import { sendOrderConfirmationEmail, sendAdminOrderNotification } from "@/lib/ma
 import { getShippingCost } from "./shipping";
 import { requireAdmin } from "@/lib/auth";
 import { createOrderSchema, CreateOrderInput } from "@/lib/validations";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimit, getClientIp } from "@/lib/rate-limit";
 
 // Rate limit: 10 orders per email per hour
 const ORDER_MAX_PER_HOUR = 10;
 const ORDER_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+// Per-IP cap is looser than per-email: several customers can share one IP
+// (same office, mobile carrier NAT).
+const ORDER_IP_MAX_PER_HOUR = 20;
 
 export async function createOrder(rawData: unknown) {
     // Validate input with Zod
@@ -21,13 +24,16 @@ export async function createOrder(rawData: unknown) {
     }
     const data = parsed.data;
 
-    // Rate limiting by customer email
-    const { allowed } = await rateLimit(
+    // Rate limiting by customer email AND by client IP: the email is chosen by
+    // the client, so limiting on it alone is bypassed by changing the address.
+    const ip = await getClientIp();
+    const byEmail = await rateLimit(
         `order:${data.customerEmail.toLowerCase()}`,
         ORDER_MAX_PER_HOUR,
         ORDER_WINDOW_MS
     );
-    if (!allowed) {
+    const byIp = await rateLimit(`order-ip:${ip}`, ORDER_IP_MAX_PER_HOUR, ORDER_WINDOW_MS);
+    if (!byEmail.allowed || !byIp.allowed) {
         return { success: false, error: "Has realizado demasiados pedidos. Intenta de nuevo más tarde." };
     }
 
@@ -37,7 +43,9 @@ export async function createOrder(rawData: unknown) {
         // 1. Fetch products to get real prices and check stock
         const productIds = items.map((item: { id: string }) => item.id);
         const products = await prisma.product.findMany({
-            where: { id: { in: productIds } },
+            // Only active products can be bought: inactive/draft ones are hidden
+            // from the catalog and must not be orderable by ID either.
+            where: { id: { in: productIds }, status: 'active' },
             include: { images: true }
         });
 
@@ -49,7 +57,7 @@ export async function createOrder(rawData: unknown) {
             const product = products.find((p: any) => p.id === item.id);
 
             if (!product) {
-                return { success: false, error: `Producto con ID ${item.id} no encontrado` };
+                return { success: false, error: "Uno de los productos del carrito ya no está disponible" };
             }
 
             if (product.manageInventory && product.stockQuantity < item.quantity) {

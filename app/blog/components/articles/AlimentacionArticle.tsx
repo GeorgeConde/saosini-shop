@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Leaf, Droplets, Wheat, Sun, Clock, ChevronRight, PlayCircle, CheckCircle2 } from 'lucide-react';
 import ShareButtons from '../ShareButtons';
 import ProductRecommendation from '../ProductRecommendation';
+import { SITE_URL } from '@/lib/site';
 
 
 export default function AlimentacionArticle({ post }: { post: any }) {
@@ -165,7 +166,7 @@ export default function AlimentacionArticle({ post }: { post: any }) {
                 {/* SHARE FOOTER FOR MOBILE */}
                 <div className="pt-8 border-t border-neutral-200 lg:hidden">
                     <h4 className="text-sm font-bold text-neutral-600 uppercase tracking-wider mb-4">Compartir artículo</h4>
-                    <ShareButtons title={post.title} url={`${process.env.NEXT_PUBLIC_APP_URL || 'https://saosinishop.com'}/blog/${post.slug}`} />
+                    <ShareButtons title={post.title} url={`${SITE_URL}/blog/${post.slug}`} />
                 </div>
             </div>
         </div>

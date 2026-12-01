@@ -15,7 +15,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://saosinicuyes.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Granja Saosini - Especialistas en Crianza de Cuyes",
     template: "%s | Granja Saosini"
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Granja Saosini - Especialistas en Crianza de Cuyes",
     description: "Venta de reproductores y suministros para la crianza técnica de cuyes.",
-    url: "https://saosinicuyes.com",
+    url: SITE_URL,
     siteName: "Granja Saosini",
     locale: "es_PE",
     type: "website",
@@ -46,6 +46,7 @@ export const metadata: Metadata = {
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import SocialSidebar from "@/components/layout/SocialSidebar";
+import { SITE_URL } from '@/lib/site';
 
 export default function RootLayout({
   children,
