@@ -14,7 +14,9 @@ import {
     LogOut,
     ChevronRight,
     Wheat,
-    ImageIcon
+    ImageIcon,
+    Wallet,
+    GraduationCap
 } from 'lucide-react';
 
 export default function AdminLayout({
@@ -32,6 +34,8 @@ export default function AdminLayout({
         { name: 'Clientes', icon: <Users className="w-5 h-5" />, href: '/admin/clientes' },
         { name: 'Blog', icon: <FileText className="w-5 h-5" />, href: '/admin/blog' },
         { name: 'Galería', icon: <ImageIcon className="w-5 h-5" />, href: '/admin/gallery' },
+        { name: 'Pagos de acceso', icon: <Wallet className="w-5 h-5" />, href: '/admin/pagos' },
+        { name: 'Cursos y herramientas', icon: <GraduationCap className="w-5 h-5" />, href: '/admin/ofertas' },
     ];
 
     return (

@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, LogOut, Settings } from "lucide-react";
+import { Menu, X, LogOut, Settings, UserRound } from "lucide-react";
 import { useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const { data: session } = useSession();
+    const isAdmin = (session?.user as { role?: string } | undefined)?.role === "ADMIN";
 
     // Navigation links — split for left/right of logo
     const leftLinks = [
@@ -73,26 +74,28 @@ export default function Navbar() {
 
                             {/* Desktop Actions */}
                             <div className="flex items-center space-x-3">
-                                {session && (
+                                {session ? (
                                     <div className="flex items-center space-x-1">
-                                        <Link href="/admin" className="p-2 text-white/70 hover:text-secondary transition-colors">
-                                            <Settings className="w-5 h-5" />
+                                        <Link href={isAdmin ? "/admin" : "/cuenta"} aria-label={isAdmin ? "Panel de administración" : "Mi cuenta"} title={isAdmin ? "Panel de administración" : "Mi cuenta"} className="p-2 text-white/70 hover:text-secondary transition-colors">
+                                            {isAdmin ? <Settings className="w-5 h-5" /> : <UserRound className="w-5 h-5" />}
                                         </Link>
-                                        <button onClick={() => signOut({ callbackUrl: '/' })} className="p-2 text-white/70 hover:text-red-400 transition-colors">
+                                        <button onClick={() => signOut({ callbackUrl: '/' })} aria-label="Cerrar sesión" title="Cerrar sesión" className="p-2 text-white/70 hover:text-red-400 transition-colors">
                                             <LogOut className="w-5 h-5" />
                                         </button>
                                     </div>
+                                ) : (
+                                    <Link href="/login" className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 hover:text-secondary transition-colors">
+                                        <UserRound className="w-5 h-5" /> Ingresar
+                                    </Link>
                                 )}
                             </div>
                         </div>
 
                         {/* Mobile Actions */}
                         <div className="flex items-center space-x-3 lg:hidden">
-                            {session && (
-                                <Link href="/admin" className="p-2 text-white/70 hover:text-secondary transition-colors">
-                                    <Settings className="w-5 h-5" />
-                                </Link>
-                            )}
+                            <Link href={session ? (isAdmin ? "/admin" : "/cuenta") : "/login"} aria-label={session ? "Mi cuenta" : "Ingresar"} className="p-2 text-white/70 hover:text-secondary transition-colors">
+                                {isAdmin ? <Settings className="w-5 h-5" /> : <UserRound className="w-5 h-5" />}
+                            </Link>
                             <button
                                 onClick={() => setIsOpen(!isOpen)}
                                 aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}

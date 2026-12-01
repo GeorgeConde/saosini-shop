@@ -34,8 +34,10 @@ export const authOptions: NextAuthOptions = {
                     throw new Error(`Demasiados intentos. Intenta de nuevo en ${retryMinutes} minuto(s).`);
                 }
 
-                const user = await prisma.user.findUnique({
-                    where: { email: credentials.email }
+                // Case-insensitive: customer accounts are stored lowercased,
+                // older admin accounts may not be.
+                const user = await prisma.user.findFirst({
+                    where: { email: { equals: credentials.email.trim(), mode: "insensitive" } }
                 });
 
                 if (!user || !user.password) {

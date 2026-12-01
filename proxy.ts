@@ -2,7 +2,11 @@ import { withAuth } from "next-auth/middleware";
 
 export default withAuth({
     callbacks: {
-        authorized: ({ token }) => token?.role === "ADMIN",
+        // /admin needs the ADMIN role; /cuenta (customer area) any signed-in user.
+        authorized: ({ token, req }) => {
+            if (req.nextUrl.pathname.startsWith("/admin")) return token?.role === "ADMIN";
+            return Boolean(token);
+        },
     },
     // Send unauthenticated visitors to the store's own login page instead of
     // NextAuth's generic /api/auth/signin screen.
@@ -12,5 +16,5 @@ export default withAuth({
 });
 
 export const config = {
-    matcher: ["/admin/:path*"],
+    matcher: ["/admin/:path*", "/cuenta/:path*"],
 };

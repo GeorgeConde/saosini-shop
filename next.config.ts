@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Payment receipts (phone screenshots) are sent through a server action.
+  experimental: {
+    serverActions: { bodySizeLimit: '6mb' },
+  },
   async headers() {
     return [
       {

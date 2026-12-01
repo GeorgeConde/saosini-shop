@@ -86,3 +86,13 @@ export const LOCATIONS: Location[] = [
 
 export const waLink = (text?: string) =>
     `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+/**
+ * Where customers send Yape/Plin payments for courses and tools.
+ * TODO(owner): confirm the number and the account holder's name exactly as
+ * Yape shows it, so buyers can check they are paying the right person.
+ */
+export const PAYMENT_INFO = {
+    yape: { number: "926 069 493", holder: null as string | null },
+    plin: { number: "926 069 493", holder: null as string | null },
+} as const;
