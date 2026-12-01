@@ -43,6 +43,7 @@ export default function Footer() {
                             <li><Link href="/blog" className="hover:text-secondary-light transition-colors">Guía del productor</Link></li>
                             <li><Link href="/videos" className="hover:text-secondary-light transition-colors">Videos de crianza</Link></li>
                             <li><Link href="/cursos" className="hover:text-secondary-light transition-colors">Cursos</Link></li>
+                            <li><Link href="/herramientas" className="hover:text-secondary-light transition-colors">Calculadoras</Link></li>
                             <li><Link href="/nosotros" className="hover:text-secondary-light transition-colors">Nuestra historia</Link></li>
                             <li><Link href="/contacto" className="hover:text-secondary-light transition-colors">Sedes y contacto</Link></li>
                         </ul>

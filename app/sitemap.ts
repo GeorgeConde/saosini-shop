@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
 import { REGIONS } from '@/lib/regions';
+import { TOOLS } from '@/lib/tools/catalog';
 import prisma from '@/lib/prisma';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -46,6 +47,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: 'daily',
             priority: 0.9,
         },
+        {
+            url: `${baseUrl}/herramientas`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        ...TOOLS.map((t) => ({
+            url: `${baseUrl}/herramientas/${t.slug}`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly' as const,
+            priority: t.premium ? 0.6 : 0.8,
+        })),
         {
             url: `${baseUrl}/cursos`,
             lastModified: new Date(),

@@ -197,3 +197,19 @@ export function courseJsonLd(c: {
         },
     };
 }
+
+export function toolJsonLd(t: { slug: string; title: string; description: string; free: boolean }) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: t.title,
+        description: t.description,
+        url: `${SITE_URL}/herramientas/${t.slug}`,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        inLanguage: "es",
+        isAccessibleForFree: t.free,
+        ...(t.free ? { offers: { "@type": "Offer", price: "0", priceCurrency: "PEN" } } : {}),
+        publisher: { "@id": `${SITE_URL}/#organization` },
+    };
+}
