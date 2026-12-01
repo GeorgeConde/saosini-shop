@@ -1,11 +1,10 @@
-"use client";
-
 import { MessageCircle } from "lucide-react";
+import { waLink } from "@/lib/site";
 
 export default function WhatsAppButton() {
     return (
         <a
-            href="https://wa.me/51926069493"
+            href={waLink("Hola Granja Saosini, quisiera información.")}
             target="_blank"
             rel="noopener noreferrer"
             className="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:bg-[#20bd5a] transition-all hover:scale-110 z-50 flex items-center justify-center group"

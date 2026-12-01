@@ -9,7 +9,7 @@ const slides = [
     {
         id: 1,
         image: "/images/home/granja-cuyes-reproductores-cusco.webp",
-        title: "Excelencia en la Crianza de Cuyes",
+        title: "Cuyes reproductores de genética superior",
         subtitle: "Reproductores premium con la mejor genética del mercado para asegurar la rentabilidad de tu inversión.",
         ctaText: "Ver Reproductores",
         ctaLink: "/catalogo",
@@ -93,9 +93,11 @@ export default function HeroSlider() {
                                         Granja Saosini
                                     </span>
                                 </div>
-                                <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-white leading-tight mb-6 drop-shadow-lg">
-                                    {slide.title}
-                                </h1>
+                                {index === 0 ? (
+                                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-white leading-tight mb-6 drop-shadow-lg">{slide.title}</h1>
+                                ) : (
+                                    <h2 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold text-white leading-tight mb-6 drop-shadow-lg">{slide.title}</h2>
+                                )}
                                 <p className="text-lg md:text-xl text-white/90 leading-relaxed max-w-2xl mx-auto drop-shadow-md">
                                     {slide.subtitle}
                                 </p>

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Leaf, Droplets, Wheat, Sun, Clock, ChevronRight, PlayCircle, CheckCircle2 } from 'lucide-react';
 import ShareButtons from '../ShareButtons';
-import ProductRecommendation from '../ProductRecommendation';
+import GeneticsCta from '../GeneticsCta';
 import { SITE_URL } from '@/lib/site';
 
 
@@ -71,14 +71,7 @@ export default function AlimentacionArticle({ post }: { post: any }) {
                         </div>
                     </div>
 
-                    <ProductRecommendation
-                        name="Comedero de Arcilla para Cuyes"
-                        description="Diseño pesado y estable. Fundamental para mantener el horario sagrado sin desperdicios ni volteos."
-                        slug="comedero-cuy-conejo"
-                        image="https://www.jersimport.com/wp-content/uploads/2019/10/280.jpg"
-                        price="3.00"
-                        badge="Accesorio Básico"
-                    />
+                    <GeneticsCta />
                 </section>
 
                 {/* SECTION 2 */}
@@ -115,14 +108,7 @@ export default function AlimentacionArticle({ post }: { post: any }) {
                     </div>
 
                     <div className="mt-8">
-                        <ProductRecommendation
-                            name="Alimento Balanceado Saosini Super Premium"
-                            description="Nuestra fórmula exclusiva diseñada para maximizar la ganancia de peso y fortalecer el sistema inmunológico. El complemento perfecto para la alimentación mixta."
-                            slug="alimento-balanceado-saosini-super-premiun"
-                            image="https://res.cloudinary.com/dpuyoreeb/image/upload/v1770259821/saosini-products/wjjueyxjtv0le5mmcqbv.png"
-                            price="90.00"
-                            badge="Lo que usamos en Granja Saosini"
-                        />
+                        <GeneticsCta />
                     </div>
                 </section>
 

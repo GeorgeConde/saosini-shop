@@ -1,9 +1,11 @@
 import { Truck, Clock, MapPin, AlertCircle, CheckCircle } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-    title: "Políticas de Envío | Granja Saosini",
-    description: "Conoce nuestras políticas de envío de cuyes reproductores a todo el Perú."
-};
+export const metadata = pageMetadata({
+    title: "Envíos de cuyes reproductores al sur del Perú y Lima",
+    description: "Cómo enviamos cuyes reproductores vivos desde Cusco: transporte, tiempos de entrega y cuidados en el viaje hacia el sur del Perú y Lima.",
+    path: "/envios",
+});
 
 export default function EnviosPage() {
     return (

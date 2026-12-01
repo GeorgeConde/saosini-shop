@@ -1,10 +1,13 @@
 import { Award, Users, Heart, Sprout, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
+import { waLink } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-    title: "Sobre Nosotros | Granja Saosini",
-    description: "Conoce la historia de Granja Saosini, especialistas en crianza de cuyes de alta calidad genética en Cusco, Perú."
-};
+export const metadata = pageMetadata({
+    title: "Nuestra historia: granja de cuyes en Layo, Cusco",
+    description: "Conoce Granja Saosini: crianza tecnificada de cuyes desde Layo (Canas) a 4,100 m y nuestra sede en San Sebastián, Cusco. Genética, nutrición y bioseguridad.",
+    path: "/nosotros",
+});
 
 export default function AboutPage() {
     return (
@@ -106,7 +109,7 @@ export default function AboutPage() {
                 <div className="bg-primary/5 rounded-3xl p-8 md:p-12 border border-primary/10 text-center">
                     <div className="flex items-center justify-center space-x-2 text-primary mb-4">
                         <MapPin className="w-5 h-5" />
-                        <span className="font-bold">Cusco, Perú</span>
+                        <span className="font-bold">Layo (Canas) y San Sebastián, Cusco</span>
                     </div>
                     <h2 className="text-3xl font-bold text-neutral-900 font-display mb-4">
                         ¿Listo para visitar nuestra granja?
@@ -123,7 +126,7 @@ export default function AboutPage() {
                             Contáctanos
                         </Link>
                         <a
-                            href="https://wa.me/51926069493"
+                            href={waLink("Hola Granja Saosini, quisiera agendar una visita a la granja.")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center space-x-2 bg-green-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-green-600 transition"

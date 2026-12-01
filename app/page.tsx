@@ -7,6 +7,15 @@ import BlogCard from "@/components/blog/BlogCard";
 import DynamicGallery from "@/components/home/DynamicGallery";
 import HeroSlider from "@/components/home/HeroSlider";
 import ProductCarousel from "@/components/home/ProductCarousel";
+import { waLink } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Granja Saosini | Cuyes reproductores de genética en Cusco",
+  absoluteTitle: true,
+  description: "Granja Saosini cría cuyes reproductores de genética seleccionada a 4,100 m en Cusco. Machos elite listos para empadre y lotes de hembras. Envíos al sur del Perú y Lima.",
+  path: "/",
+});
 
 // Custom Icons - Using User Images
 // Images should be placed in public/icons/ directory
@@ -297,7 +306,7 @@ export default async function Home() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <a
-              href="https://wa.me/51926069493"
+              href={waLink("Hola Granja Saosini, quisiera asesoría sobre reproductores.")}
               target="_blank"
               className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl font-bold flex items-center justify-center space-x-3 transition-all shadow-xl hover:shadow-2xl hover:scale-105"
             >

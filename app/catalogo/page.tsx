@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { MessageCircle, Scale, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { getReferencePrices, getSalesCatalog } from "@/lib/sales";
 import { WHATSAPP_NUMBER } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 // Reference prices follow what the app registers; refresh every 10 minutes.
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-    title: "Cuyes Reproductores",
-    description:
-        "Machos elite listos para empadre y lotes comerciales de hembras y machos. Genética Saosini con envíos a todo el Perú. Pide el catálogo por WhatsApp.",
-};
+export const metadata = pageMetadata({
+    title: "Cuyes reproductores en venta: machos elite y lotes",
+    description: "Machos elite de 1200 a 1500 g listos para empadre y lotes comerciales de hembras desde S/ 50. Genética Saosini con envíos al sur del Perú y Lima. Pide el catálogo por WhatsApp.",
+    path: "/catalogo",
+    image: { url: "/images/brand/og-catalogo.jpg", width: 1200, height: 630, alt: "Catálogo de cuyes reproductores Saosini" },
+});
 
 const waLink = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 

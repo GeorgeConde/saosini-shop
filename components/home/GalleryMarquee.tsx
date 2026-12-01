@@ -117,7 +117,6 @@ export default function GalleryMarquee({ images }: GalleryMarqueeProps) {
                                             : "scale(1)",
                                 }}
                                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 30vw, 22vw"
-                                unoptimized
                             />
 
                             {/* Glass overlay on hover */}
@@ -206,7 +205,7 @@ export default function GalleryMarquee({ images }: GalleryMarqueeProps) {
                             width={1200}
                             height={900}
                             className="object-contain max-h-[85vh] rounded-2xl shadow-2xl"
-                            unoptimized
+                            sizes="90vw"
                         />
 
                         {/* Title bar */}

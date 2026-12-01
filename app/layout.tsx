@@ -17,37 +17,38 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Granja Saosini - Especialistas en Crianza de Cuyes",
-    template: "%s | Granja Saosini"
+    default: "Granja Saosini | Cuyes reproductores de genética en Cusco",
+    template: "%s | Granja Saosini",
   },
-  description: "Granja Saosini: venta de cuyes reproductores de alta calidad genética. Machos elite listos para empadre y lotes comerciales de hembras y machos. Envíos a todo el Perú.",
-  keywords: ["cuyes reproductores", "granja de cuyes", "machos reproductores", "hembras reproductoras", "cuyes peru", "genética de cuyes", "granja saosini", "crianza de cuyes"],
+  description: BRAND.description,
+  applicationName: BRAND.name,
+  keywords: ["cuyes reproductores", "venta de cuyes", "cuyes mejorados", "machos reproductores", "granja de cuyes Cusco", "genética de cuyes", "crianza de cuyes", "Granja Saosini"],
+  authors: [{ name: BRAND.name, url: SITE_URL }],
   openGraph: {
-    title: "Granja Saosini - Especialistas en Crianza de Cuyes",
-    description: "Venta de cuyes reproductores de genética seleccionada para la crianza técnica.",
-    url: SITE_URL,
-    siteName: "Granja Saosini",
+    title: "Granja Saosini | Cuyes reproductores de genética en Cusco",
+    description: BRAND.description,
+    url: "/",
+    siteName: BRAND.name,
     locale: "es_PE",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
-  icons: {
-    icon: '/icon.png',
-    shortcut: '/icon.png',
-    apple: '/icon.png',
-  },
-
   twitter: {
     card: "summary_large_image",
-    title: "Granja Saosini",
-    description: "Cuyes reproductores de genética seleccionada.",
+    title: "Granja Saosini | Cuyes reproductores de genética en Cusco",
+    description: BRAND.description,
+    images: [DEFAULT_OG_IMAGE.url],
   },
+  formatDetection: { telephone: true },
 };
 
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import SocialSidebar from "@/components/layout/SocialSidebar";
 import SiteChrome from "@/components/layout/SiteChrome";
-import { SITE_URL } from '@/lib/site';
+import { BRAND, SITE_URL } from '@/lib/site';
+import { DEFAULT_OG_IMAGE, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 
 export default function RootLayout({
   children,
@@ -57,6 +58,7 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <body className={`${outfit.variable} ${plusJakarta.variable} antialiased min-h-screen flex flex-col`}>
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <AuthProvider>
           <SiteChrome>
             <Navbar />

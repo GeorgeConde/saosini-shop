@@ -8,6 +8,7 @@ import { renderPostContent } from '@/lib/sanitize-content';
 import ShareButtons from '../components/ShareButtons';
 import { renderCustomArticle } from '../components/ContentRegistry';
 import { SITE_URL } from '@/lib/site';
+import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 // Embedding JSON as a <script> body is safe against script-tag breakout as
 // long as literal "</" sequences are escaped first.
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const canonicalUrl = `${appUrl}/blog/${post.slug}`;
 
     return {
-        title: `${post.title} | Blog Saosini`,
+        title: post.title,
         description: post.metaDescription || post.excerpt,
         alternates: {
             canonical: canonicalUrl,
@@ -41,7 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         openGraph: {
             title: post.title,
             description: post.metaDescription || post.excerpt,
-            images: post.featuredImage ? [{ url: post.featuredImage }] : [],
+            siteName: 'Granja Saosini',
+            locale: 'es_PE',
+            images: post.featuredImage ? [{ url: post.featuredImage }] : [DEFAULT_OG_IMAGE],
             type: 'article',
             publishedTime: post.publishedAt ? post.publishedAt.toISOString() : post.createdAt.toISOString(),
             modifiedTime: post.updatedAt.toISOString(),
@@ -52,7 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             card: "summary_large_image",
             title: post.title,
             description: post.metaDescription || post.excerpt,
-            images: post.featuredImage ? [post.featuredImage] : [],
+            images: post.featuredImage ? [post.featuredImage] : [DEFAULT_OG_IMAGE.url],
         }
     };
 }

@@ -10,6 +10,12 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
     title: "Catálogo de Reproductores",
     robots: { index: false, follow: false, nocache: true },
+    // WhatsApp shows this preview when the private link is shared.
+    openGraph: {
+        title: "Catálogo de reproductores – Granja Saosini",
+        description: "Machos elite y lotes comerciales disponibles. Elige y envía tu pedido por WhatsApp.",
+        images: [{ url: "/images/brand/og-catalogo.jpg", width: 1200, height: 630 }],
+    },
 };
 
 export default async function PrivateSalesPage({ params }: { params: Promise<{ token: string }> }) {

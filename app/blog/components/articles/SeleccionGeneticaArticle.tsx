@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Calendar, User, Clock, CheckCircle2, ChevronRight, Droplets, Wheat, Shield, PlayCircle, Ruler, Scale, Heart } from 'lucide-react';
 import ShareButtons from '../ShareButtons';
-import ProductRecommendation from '../ProductRecommendation';
+import GeneticsCta from '../GeneticsCta';
 import { SITE_URL } from '@/lib/site';
 
 export default function SeleccionGeneticaArticle({ post }: { post: any }) {
@@ -179,14 +179,7 @@ export default function SeleccionGeneticaArticle({ post }: { post: any }) {
                         </div>
                     </div>
 
-                    <ProductRecommendation
-                        name="Hembra Reproductora - Línea Comercial"
-                        description="Ejemplares seleccionados genéticamente con alta prolificidad y docilidad. Listas para entrar en empadre y mejorar tu granja."
-                        slug="hembra-reproductora-linea-comercial"
-                        image="https://res.cloudinary.com/dpuyoreeb/image/upload/v1769655970/saosini-products/jcvkhzcx3pgtzma4ki2b.jpg"
-                        price="50.00"
-                        badge="Garantía Genética"
-                    />
+                    <GeneticsCta />
                 </section>
 
                 {/* SHARE FOOTER FOR MOBILE */}

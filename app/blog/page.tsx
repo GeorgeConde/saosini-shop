@@ -3,22 +3,32 @@ import { getAllCategories, getPublishedPosts } from '@/lib/actions/blog';
 import Link from 'next/link';
 import { BookOpen, Search, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 export const revalidate = 60; // Revalidate every minute
 
-export const metadata: Metadata = {
-    title: 'Blog de Crianza de Cuyes | Centro de Conocimiento Saosini',
-    description: 'Aprende los mejores consejos, guías y estrategias para la crianza técnica de cuyes. Domina la genética, alimentación y manejo de tu granja de cuyes.',
-    keywords: ["crianza de cuyes", "como criar cuyes", "granja de cuyes", "alimentación para cuyes", "cuyes reproductores", "guía de crianza de cuyes peru"],
-    openGraph: {
-        title: 'Blog de Crianza de Cuyes | Centro de Conocimiento Saosini',
-        description: 'Domina la crianza de cuyes con nuestras guías especializadas y consejos de expertos.',
-        type: 'website',
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ categoria?: string }> }): Promise<Metadata> {
+    const { categoria } = await searchParams;
+    if (categoria) {
+        const { categories = [] } = await getAllCategories();
+        const cat = (categories as { slug: string; name: string }[]).find((c) => c.slug === categoria);
+        if (cat) {
+            return pageMetadata({
+                title: `${cat.name}: guías de crianza de cuyes`,
+                description: `Artículos de ${cat.name.toLowerCase()} en la crianza de cuyes: guías prácticas de Granja Saosini, criadores en Cusco a 4,100 m.`,
+                path: `/blog?categoria=${cat.slug}`,
+            });
+        }
     }
-};
+    return pageMetadata({
+        title: "Guía del productor: crianza de cuyes paso a paso",
+        description: "Guías prácticas de crianza de cuyes: alimentación, reproducción, sanidad, galpones y negocio. Experiencia real de Granja Saosini en Cusco, con videos.",
+        path: "/blog",
+    });
+}
 
-export default async function BlogPage({ searchParams }: { searchParams: { categoria?: string } }) {
+export default async function BlogPage({ searchParams }: { searchParams: Promise<{ categoria?: string }> }) {
     const { categoria } = await searchParams;
     const [postsData, categoriesData] = await Promise.all([
         getPublishedPosts(100, categoria),
@@ -41,7 +51,7 @@ export default async function BlogPage({ searchParams }: { searchParams: { categ
                     <div className="flex flex-col gap-3 animate-fade-in relative z-10">
                         <span className="text-[#13ec6d] text-xs font-bold tracking-[0.2em] uppercase">Premium Breeding Platform</span>
                         <h1 className="text-white text-4xl md:text-5xl lg:text-6xl font-black leading-none tracking-tight drop-shadow-[0_0_20px_rgba(19,236,109,0.4)]">
-                            Centro de<br /><span className="text-[#13ec6d]">Conocimiento</span>
+                            Guía del productor<span className="sr-only">: crianza de cuyes</span><br /><span className="text-[#13ec6d] text-3xl md:text-4xl">Crianza de cuyes paso a paso</span>
                         </h1>
                         <p className="text-slate-300 text-sm md:text-base max-w-lg mx-auto mt-2">
                             Domina el arte de la crianza técnica de cuyes con guías de expertos, consejos prácticos y estrategias rentables.

@@ -1,9 +1,11 @@
 import { Shield, FileText, AlertCircle } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-    title: "Términos y Condiciones | Granja Saosini",
-    description: "Términos y condiciones de uso de la tienda en línea de Granja Saosini."
-};
+export const metadata = pageMetadata({
+    title: "Términos y condiciones",
+    description: "Términos y condiciones de venta de cuyes reproductores y uso del sitio web de Granja Saosini.",
+    path: "/terminos",
+});
 
 export default function TerminosPage() {
     return (
@@ -96,8 +98,8 @@ export default function TerminosPage() {
                         <div className="flex items-start space-x-3">
                             <AlertCircle className="w-5 h-5 text-neutral-500 shrink-0 mt-0.5" />
                             <p className="text-sm text-neutral-500">
-                                Para consultas sobre estos términos, contáctanos al <strong>+51 926 069 493</strong> o
-                                escríbenos a <strong>ventas@saosini.pe</strong>.
+                                Para consultas sobre estos términos, escríbenos por WhatsApp al <strong>+51 926 069 493</strong> o
+                                llámanos al <strong>900 983 956</strong>.
                             </p>
                         </div>
                     </section>

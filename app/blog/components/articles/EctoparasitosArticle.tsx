@@ -16,10 +16,10 @@ export default function EctoparasitosArticle({ post }: { post: any }) {
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/20 text-red-400 text-sm font-bold uppercase tracking-wider mb-4 border border-red-600/30">
                         <AlertTriangle className="w-4 h-4" /> Sanidad Animal
                     </div>
-                    <h1 className="text-3xl md:text-5xl font-display font-bold leading-tight mb-6">
+                    <p role="presentation" className="text-3xl md:text-5xl font-display font-bold leading-tight mb-6">
                         Control de Ectoparásitos en Cuyes
                         <span className="block text-neutral-400 text-2xl mt-2 font-normal">Cómo eliminar la pulga y el ácaro de tu granja</span>
-                    </h1>
+                    </p>
                 </div>
             </header>
 

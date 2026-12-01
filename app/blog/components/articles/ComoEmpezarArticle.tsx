@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Youtube, Target, Hammer, Users, BookOpen, ShoppingBag } from 'lucide-react';
 import ShareButtons from '../ShareButtons';
-import ProductRecommendation from '../ProductRecommendation';
+import GeneticsCta from '../GeneticsCta';
 import { SITE_URL } from '@/lib/site';
 
 export default function ComoEmpezarArticle({ post }: { post: any }) {
@@ -17,10 +17,10 @@ export default function ComoEmpezarArticle({ post }: { post: any }) {
                     <span className="inline-block px-4 py-1 rounded-full bg-primary text-white font-bold text-sm mb-6 uppercase tracking-wider">
                         Guía para Emprendedores
                     </span>
-                    <h1 className="text-3xl md:text-5xl font-display font-bold mb-6 leading-tight">
+                    <p role="presentation" className="text-3xl md:text-5xl font-display font-bold mb-6 leading-tight">
                         Cómo empezar una crianza de cuyes
                         <span className="block text-primary-light mt-2">4 pilares para un negocio rentable</span>
-                    </h1>
+                    </p>
                     <p className="text-xl text-neutral-300 max-w-2xl mx-auto leading-relaxed">
                         Domina la técnica y transforma tu pasión en una actividad altamente rentable con el respaldo de Granja Saosini.
                     </p>
@@ -88,22 +88,8 @@ export default function ComoEmpezarArticle({ post }: { post: any }) {
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-8">
-                        <ProductRecommendation
-                            name="Comedero de Arcilla - Modelo Saosini"
-                            description="Evita el desperdicio de alimento desde el primer día."
-                            slug="comedero-cuy-conejo"
-                            image="https://www.jersimport.com/wp-content/uploads/2019/10/280.jpg"
-                            price="3.00"
-                            badge="Básico"
-                        />
-                        <ProductRecommendation
-                            name="Hembra Reproductora - Línea Comercial"
-                            description="Tu primer plantel de madres genéticamente seleccionadas."
-                            slug="hembra-reproductora-linea-comercial"
-                            image="https://res.cloudinary.com/dpuyoreeb/image/upload/v1769655970/saosini-products/jcvkhzcx3pgtzma4ki2b.jpg"
-                            price="50.00"
-                            badge="Pie de Cría"
-                        />
+                        <GeneticsCta />
+                        <GeneticsCta />
                     </div>
                 </div>
 
