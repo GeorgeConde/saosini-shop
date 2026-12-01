@@ -31,7 +31,7 @@ export default function FAQPage() {
                                     <ChevronDown className="h-5 w-5 shrink-0 transition duration-300 group-open:-rotate-180" />
                                 </summary>
                                 <p className="mt-4 px-4 leading-relaxed text-neutral-700">
-                                    Sí, realizamos envíos a nivel nacional. Para cuyes vivos, coordinamos transporte especializado que garantice el bienestar animal. Para productos (alimento, accesorios), usamos agencias de carga confiables.
+                                    Sí, realizamos envíos a nivel nacional. Para cuyes vivos, coordinamos transporte especializado que garantice el bienestar animal.
                                 </p>
                             </details>
 

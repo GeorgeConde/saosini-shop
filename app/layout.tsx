@@ -20,11 +20,11 @@ export const metadata: Metadata = {
     default: "Granja Saosini - Especialistas en Crianza de Cuyes",
     template: "%s | Granja Saosini"
   },
-  description: "Granja Saosini: Venta de cuyes reproductores de alta calidad genética, alimento balanceado, accesorios y medicamentos. Envíos a todo el Perú.",
-  keywords: ["cuyes reproductores", "granja de cuyes", "alimento para cuyes", "cuyes peru", "genética de cuyes", "granja saosini", "crianza de cuyes"],
+  description: "Granja Saosini: venta de cuyes reproductores de alta calidad genética. Machos elite listos para empadre y lotes comerciales de hembras y machos. Envíos a todo el Perú.",
+  keywords: ["cuyes reproductores", "granja de cuyes", "machos reproductores", "hembras reproductoras", "cuyes peru", "genética de cuyes", "granja saosini", "crianza de cuyes"],
   openGraph: {
     title: "Granja Saosini - Especialistas en Crianza de Cuyes",
-    description: "Venta de reproductores y suministros para la crianza técnica de cuyes.",
+    description: "Venta de cuyes reproductores de genética seleccionada para la crianza técnica.",
     url: SITE_URL,
     siteName: "Granja Saosini",
     locale: "es_PE",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Granja Saosini",
-    description: "Calidad premium en reproductores y suministros para cuyes.",
+    description: "Cuyes reproductores de genética seleccionada.",
   },
 };
 

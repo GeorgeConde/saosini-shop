@@ -1,8 +1,8 @@
-import { Truck, Package, Clock, MapPin, AlertCircle, CheckCircle } from "lucide-react";
+import { Truck, Clock, MapPin, AlertCircle, CheckCircle } from "lucide-react";
 
 export const metadata = {
     title: "Políticas de Envío | Granja Saosini",
-    description: "Conoce nuestras políticas de envío para cuyes reproductores, alimento balanceado y accesorios a todo el Perú."
+    description: "Conoce nuestras políticas de envío de cuyes reproductores a todo el Perú."
 };
 
 export default function EnviosPage() {
@@ -69,33 +69,6 @@ export default function EnviosPage() {
                             <li className="flex items-start space-x-3">
                                 <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
                                 <span>Garantizamos la salud del animal al momento de la entrega.</span>
-                            </li>
-                        </ul>
-                    </section>
-
-                    {/* Productos */}
-                    <section className="bg-white rounded-3xl p-8 shadow-sm border border-neutral-100">
-                        <div className="flex items-start space-x-4 mb-6">
-                            <div className="bg-amber-50 p-3 rounded-xl text-amber-600">
-                                <Package className="w-6 h-6" />
-                            </div>
-                            <div>
-                                <h2 className="text-2xl font-bold text-neutral-900">Envío de Productos</h2>
-                                <p className="text-neutral-500 mt-1">Alimento balanceado, accesorios y medicamentos</p>
-                            </div>
-                        </div>
-                        <ul className="space-y-3 text-neutral-600">
-                            <li className="flex items-start space-x-3">
-                                <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                                <span>Enviamos por agencias de carga confiables (Shalom, Marvisur, Olva Courier).</span>
-                            </li>
-                            <li className="flex items-start space-x-3">
-                                <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                                <span>El costo de envío varía según el peso y destino. Se calcula al momento de la compra.</span>
-                            </li>
-                            <li className="flex items-start space-x-3">
-                                <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                                <span>Empaque seguro para proteger el producto durante el transporte.</span>
                             </li>
                         </ul>
                     </section>

@@ -49,8 +49,8 @@ export default function AboutPage() {
                                 nutrición y manejo sanitario.
                             </p>
                             <p>
-                                Hoy ofrecemos no solo cuyes reproductores, sino una línea completa de productos: alimento
-                                balanceado formulado especialmente para cuyes, accesorios de granja y productos de sanidad animal.
+                                Hoy nos dedicamos a lo que mejor sabemos hacer: la genética. Ofrecemos machos elite listos para
+                                empadre y lotes comerciales de hembras y machos, seleccionados por peso, precocidad y prolificidad.
                             </p>
                         </div>
                     </div>

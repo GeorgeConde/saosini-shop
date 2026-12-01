@@ -25,8 +25,8 @@ export default function TerminosPage() {
                             <span>1. Información General</span>
                         </h2>
                         <p className="text-neutral-600 leading-relaxed">
-                            Granja Saosini es una empresa dedicada a la crianza y comercialización de cuyes reproductores,
-                            alimento balanceado, accesorios y productos de sanidad animal. Al utilizar nuestra tienda en línea,
+                            Granja Saosini es una empresa dedicada a la crianza y comercialización de cuyes reproductores
+                            de genética seleccionada. Al utilizar nuestro sitio web y catálogo,
                             aceptas los presentes términos y condiciones.
                         </p>
                     </section>

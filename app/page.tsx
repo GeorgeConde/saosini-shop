@@ -77,8 +77,8 @@ export default async function Home() {
               {/* Secondary Image - Floating */}
               <div className="absolute bottom-0 left-0 w-3/5 h-[45%] rounded-[2rem] overflow-hidden shadow-xl border-8 border-white z-20 hover:-translate-y-2 transition-transform duration-300">
                 <Image
-                  src="/images/home/alimento-balanceado-cuyes-crecimiento.webp"
-                  alt="Alimento balanceado para el crecimiento de cuyes"
+                  src="/images/home/granja-cuyes-reproductores-cusco.webp"
+                  alt="Cuyes reproductores de la Granja Saosini"
                   fill
                   className="object-cover"
                 />
@@ -252,8 +252,8 @@ export default async function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[1, 2, 3].map((i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {[1, 3].map((i) => (
               <div key={i} className="bg-white/5 border border-white/10 p-8 rounded-2xl relative hover:bg-white/10 transition-colors">
                 <div className="flex text-secondary mb-4">
                   {[...Array(5)].map((_, idx) => (
@@ -262,19 +262,18 @@ export default async function Home() {
                 </div>
                 <p className="text-neutral-300 italic mb-6 leading-relaxed">
                   {i === 1 && '"Gracias a Agroaventuras Saosini mejoré la genética de mi granja. Los cuyes llegaron sanos y fuertes hasta Cajamarca. Totalmente recomendados."'}
-                  {i === 2 && '"El alimento balanceado es de primera calidad. He notado que mis cuyes ganan peso mucho más rápido. El servicio de entrega es muy puntual."'}
                   {i === 3 && '"Excelente asesoría técnica. Me ayudaron a diseñar mis galpones y empezar mi negocio desde cero. Son verdaderos expertos en el tema."'}
                 </p>
                 <div className="flex items-center space-x-4 border-t border-white/10 pt-4">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center font-bold text-white">
-                    {i === 1 ? 'JP' : i === 2 ? 'MT' : 'CR'}
+                    {i === 1 ? 'JP' : 'CR'}
                   </div>
                   <div>
                     <div className="font-bold text-white">
-                      {i === 1 ? 'Juan Pérez' : i === 2 ? 'María Torres' : 'Carlos Ruíz'}
+                      {i === 1 ? 'Juan Pérez' : 'Carlos Ruíz'}
                     </div>
                     <div className="text-sm text-neutral-500">
-                      {i === 1 ? 'Productor en Cajamarca' : i === 2 ? 'Productora en Arequipa' : 'Emprendedor en Cusco'}
+                      {i === 1 ? 'Productor en Cajamarca' : 'Emprendedor en Cusco'}
                     </div>
                   </div>
                 </div>
