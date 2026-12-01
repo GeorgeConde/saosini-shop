@@ -6,6 +6,8 @@ import prisma from '@/lib/prisma';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = SITE_URL;
 
+    const courses = await prisma.course.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } });
+
     // Fetch all published blog posts
     const blogPosts = await prisma.blogPost.findMany({
         where: { status: 'PUBLISHED' },
@@ -44,6 +46,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: 'daily',
             priority: 0.9,
         },
+        {
+            url: `${baseUrl}/cursos`,
+            lastModified: new Date(),
+            changeFrequency: 'weekly',
+            priority: 0.8,
+        },
+        ...courses.map((c) => ({
+            url: `${baseUrl}/cursos/${c.slug}`,
+            lastModified: c.updatedAt,
+            changeFrequency: 'weekly' as const,
+            priority: 0.8,
+        })),
         {
             url: `${baseUrl}/videos`,
             lastModified: new Date(),

@@ -39,22 +39,23 @@ enum PaymentStatus {
 }
 
 model User {
-  id             String          @id @default(cuid())
+  id             String           @id @default(cuid())
   name           String?
-  email          String?         @unique
+  email          String?          @unique
   emailVerified  DateTime?
   image          String?
   password       String?
   phone          String?
-  role           Role            @default(CUSTOMER)
-  createdAt      DateTime        @default(now())
-  updatedAt      DateTime        @updatedAt
+  role           Role             @default(CUSTOMER)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
   accounts       Account[]
   sessions       Session[]
   orders         Order[]
   posts          BlogPost[]
   entitlements   Entitlement[]
   accessPayments AccessPayment[]
+  LessonProgress LessonProgress[]
 }
 
 model Account {
@@ -302,6 +303,7 @@ model Offering {
   updatedAt    DateTime        @updatedAt
   entitlements Entitlement[]
   payments     AccessPayment[]
+  course       Course?
 }
 
 model Entitlement {
@@ -345,4 +347,71 @@ model AccessPayment {
 
   @@index([status])
   @@index([userId])
+}
+
+// ===== Courses =====
+// A Course is sold through its Offering (kind COURSE): buying the offering
+// gives access to every lesson. Lessons marked isPreview are free to watch.
+
+model Course {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  offeringId  String         @unique
+  title       String
+  subtitle    String
+  /// Markdown
+  description String
+  coverImage  String?
+  level       String         @default("Principiante")
+  /// Bullet points for "Lo que aprenderás"
+  outcomes    String[]       @default([])
+  published   Boolean        @default(false)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  offering    Offering       @relation(fields: [offeringId], references: [id])
+  modules     CourseModule[]
+}
+
+model CourseModule {
+  id       String   @id @default(cuid())
+  courseId String
+  title    String
+  position Int      @default(0)
+  course   Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons  Lesson[]
+
+  @@index([courseId])
+}
+
+model Lesson {
+  id              String           @id @default(cuid())
+  moduleId        String
+  slug            String
+  title           String
+  position        Int              @default(0)
+  /// "youtube" for now; kept explicit so a protected host can be added later
+  videoProvider   String           @default("youtube")
+  videoId         String?
+  durationSeconds Int?
+  /// Markdown notes under the video
+  content         String?
+  isPreview       Boolean          @default(false)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  module          CourseModule     @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  progress        LessonProgress[]
+
+  @@unique([moduleId, slug])
+  @@index([moduleId])
+}
+
+model LessonProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  completedAt DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
 }

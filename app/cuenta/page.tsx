@@ -18,7 +18,7 @@ export default async function AccountPage() {
     const [entitlements, payments, offerings] = await Promise.all([
         prisma.entitlement.findMany({
             where: { userId: user.id, ...activeEntitlementWhere() },
-            include: { offering: true },
+            include: { offering: { include: { course: { select: { slug: true, published: true } } } } },
             orderBy: { createdAt: "desc" },
         }),
         prisma.accessPayment.findMany({
@@ -27,7 +27,7 @@ export default async function AccountPage() {
             orderBy: { createdAt: "desc" },
             take: 20,
         }),
-        prisma.offering.findMany({ where: { active: true }, orderBy: { createdAt: "desc" } }),
+        prisma.offering.findMany({ where: { active: true }, include: { course: { select: { slug: true, published: true } } }, orderBy: { createdAt: "desc" } }),
     ]);
     const owned = new Set(entitlements.map((e) => e.offeringId));
     const available = offerings.filter((o) => !owned.has(o.id));
@@ -58,6 +58,11 @@ export default async function AccountPage() {
                                     <p className="text-sm text-neutral-500 flex items-center gap-1">
                                         <KeyRound className="w-4 h-4" /> {e.expiresAt ? `Activo hasta el ${formatDate(e.expiresAt)}` : "Acceso de por vida"}
                                     </p>
+                                    {e.offering.course && (
+                                        <Link href={`/cursos/${e.offering.course.slug}`} className="mt-2 inline-flex items-center justify-center gap-1 bg-primary hover:bg-primary-dark text-white font-bold px-4 py-2.5 rounded-xl text-sm">
+                                            Ir al curso <ArrowRight className="w-4 h-4" />
+                                        </Link>
+                                    )}
                                 </div>
                             ))}
                         </div>
@@ -69,7 +74,7 @@ export default async function AccountPage() {
                         <h2 className="text-xl font-bold text-neutral-900 mb-4">Disponibles</h2>
                         <div className="grid sm:grid-cols-2 gap-4">
                             {available.map((o) => (
-                                <Link key={o.id} href={`/cuenta/comprar/${o.slug}`} className="bg-white rounded-2xl p-6 border border-neutral-100 hover:border-primary transition-colors flex flex-col gap-2">
+                                <Link key={o.id} href={o.course?.published ? `/cursos/${o.course.slug}` : `/cuenta/comprar/${o.slug}`} className="bg-white rounded-2xl p-6 border border-neutral-100 hover:border-primary transition-colors flex flex-col gap-2">
                                     <p className="text-xs font-bold uppercase tracking-wider text-secondary-dark">{KIND_LABEL[o.kind]}</p>
                                     <h3 className="text-lg font-bold text-neutral-900">{o.title}</h3>
                                     <p className="text-sm text-neutral-600">{o.summary}</p>

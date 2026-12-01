@@ -35,7 +35,8 @@ export default function AdminLayout({
         { name: 'Blog', icon: <FileText className="w-5 h-5" />, href: '/admin/blog' },
         { name: 'Galería', icon: <ImageIcon className="w-5 h-5" />, href: '/admin/gallery' },
         { name: 'Pagos de acceso', icon: <Wallet className="w-5 h-5" />, href: '/admin/pagos' },
-        { name: 'Cursos y herramientas', icon: <GraduationCap className="w-5 h-5" />, href: '/admin/ofertas' },
+        { name: 'Cursos', icon: <GraduationCap className="w-5 h-5" />, href: '/admin/cursos' },
+        { name: 'Ofertas y accesos', icon: <Tag className="w-5 h-5" />, href: '/admin/ofertas' },
     ];
 
     return (

@@ -161,3 +161,39 @@ export function videoJsonLd(v: { id: string; title: string; description: string;
         publisher: { "@id": `${SITE_URL}/#organization` },
     };
 }
+
+export function courseJsonLd(c: {
+    slug: string;
+    title: string;
+    subtitle: string;
+    coverImage?: string | null;
+    price: number;
+    lessons: number;
+    seconds: number;
+}) {
+    const url = `${SITE_URL}/cursos/${c.slug}`;
+    return {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "@id": url,
+        name: c.title,
+        description: c.subtitle,
+        url,
+        inLanguage: "es",
+        ...(c.coverImage ? { image: [abs(c.coverImage)] } : {}),
+        provider: { "@type": "Organization", name: BRAND.name, sameAs: SITE_URL },
+        offers: {
+            "@type": "Offer",
+            category: "Paid",
+            price: c.price.toFixed(2),
+            priceCurrency: "PEN",
+            availability: "https://schema.org/InStock",
+            url,
+        },
+        hasCourseInstance: {
+            "@type": "CourseInstance",
+            courseMode: "Online",
+            ...(c.seconds ? { courseWorkload: `PT${Math.max(1, Math.round(c.seconds / 3600))}H` } : {}),
+        },
+    };
+}
