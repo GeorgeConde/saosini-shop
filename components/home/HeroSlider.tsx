@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, ShoppingBag, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const slides = [
     {
@@ -11,22 +11,11 @@ const slides = [
         image: "/images/home/granja-cuyes-reproductores-cusco.webp",
         title: "Excelencia en la Crianza de Cuyes",
         subtitle: "Reproductores premium con la mejor genética del mercado para asegurar la rentabilidad de tu inversión.",
-        ctaText: "Ver Catálogo",
+        ctaText: "Ver Reproductores",
         ctaLink: "/catalogo",
         secondaryCtaText: "Nuestra Historia",
         secondaryCtaLink: "/nosotros",
         color: "from-primary"
-    },
-    {
-        id: 2,
-        image: "/images/home/alimento-balanceado-cuyes-crecimiento.webp",
-        title: "Nutrición que Garantiza Resultados",
-        subtitle: "Alimento balanceado formulado específicamente para cada etapa de desarrollo de tus cuyes.",
-        ctaText: "Ver Alimentos",
-        ctaLink: "/catalogo?category=Alimento",
-        secondaryCtaText: "Consultar",
-        secondaryCtaLink: "/contacto",
-        color: "from-secondary"
     },
     {
         id: 3,

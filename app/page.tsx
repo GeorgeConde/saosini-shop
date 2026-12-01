@@ -17,39 +17,21 @@ export default async function Home() {
   const carouselItems = [
     {
       image: "/icons/cuy.png",
-      imageAlt: "Cuyes reproductores de genética superior",
-      title: "Reproductores",
-      subtitle: "Genética superior seleccionada para máxima productividad",
-      tags: ["Alta Prolificidad", "Precocidad", "Genética Mejorada", "Sanidad Certificada"],
-      href: "/catalogo?category=Reproductores",
-      ctaLabel: "Ver Reproductores",
+      imageAlt: "Machos elite reproductores de genética superior",
+      title: "Machos Elite",
+      subtitle: "Machos de 1200 a 1500 g, listos para empadre, seleccionados uno por uno",
+      tags: ["Listos para empadre", "Selección individual", "Genética mejorada", "Sanidad garantizada"],
+      href: "/catalogo",
+      ctaLabel: "Ver líneas genéticas",
     },
     {
-      image: "/icons/saco.png",
-      imageAlt: "Alimento balanceado para cuyes",
-      title: "Alimento Balanceado",
-      subtitle: "Nutrición científica para cada etapa de crecimiento",
-      tags: ["Crecimiento", "Engorde", "Reproducción", "Vitaminas"],
-      href: "/catalogo?category=Alimento",
-      ctaLabel: "Ver Alimentos",
-    },
-    {
-      image: "/icons/bebedero.png",
-      imageAlt: "Accesorios y equipamiento para cuyes",
-      title: "Accesorios",
-      subtitle: "Equipamiento técnico diseñado para bienestar y eficiencia",
-      tags: ["Bebederos", "Comederos", "Jaulas", "Confort"],
-      href: "/catalogo?category=Accesorios",
-      ctaLabel: "Ver Accesorios",
-    },
-    {
-      image: "/icons/productos.png",
-      imageAlt: "Medicamentos y suplementos para cuyes",
-      title: "Medicamentos",
-      subtitle: "Sanidad proactiva para mantener tu crianza sana",
-      tags: ["Antibióticos", "Vitaminas", "Desparasitantes", "Suplementos"],
-      href: "/catalogo?category=Medicamentos",
-      ctaLabel: "Ver Productos",
+      image: "/icons/cuy.png",
+      imageAlt: "Lotes comerciales de hembras y machos reproductores",
+      title: "Lotes Comerciales",
+      subtitle: "Hembras y machos jóvenes para iniciar o renovar tu plantel",
+      tags: ["Hembras 400–500 g", "Machos jóvenes", "Alta prolificidad", "Precio por unidad"],
+      href: "/catalogo",
+      ctaLabel: "Ver líneas genéticas",
     },
   ];
 
@@ -62,8 +44,8 @@ export default async function Home() {
       {/* Product Showcase Carousel */}
       <ProductCarousel
         items={carouselItems}
-        sectionTitle="Líneas de Productos"
-        sectionSubtitle="Diferentes líneas, diferentes soluciones. Encuentra lo que necesitas."
+        sectionTitle="Nuestra Genética"
+        sectionSubtitle="Dos líneas de reproductores para cada etapa de tu granja."
       />
 
       {/* Dynamic Gallery Section */}

@@ -49,9 +49,7 @@ export default function Footer() {
                     <div>
                         <h4 className="text-white font-bold mb-6">Explorar</h4>
                         <ul className="space-y-3 text-sm">
-                            <li><Link href="/catalogo?category=Reproductores" className="hover:text-accent transition-colors">Cuyes Reproductores</Link></li>
-                            <li><Link href="/catalogo?category=Alimento" className="hover:text-accent transition-colors">Alimento Balanceado</Link></li>
-                            <li><Link href="/catalogo?category=Accesorios" className="hover:text-accent transition-colors">Accesorios de Granja</Link></li>
+                            <li><Link href="/catalogo" className="hover:text-accent transition-colors">Cuyes Reproductores</Link></li>
                             <li><Link href="/blog" className="hover:text-accent transition-colors">Guías de Crianza</Link></li>
                         </ul>
                     </div>

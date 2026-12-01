@@ -33,7 +33,10 @@ export async function getCustomers(): Promise<{ success: true; customers: Custom
         const byEmail = new Map<string, CustomerSummary>();
 
         for (const order of orders) {
-            const key = order.customerEmail.toLowerCase();
+            // WhatsApp orders from the private sales page carry no email.
+            const key = order.customerEmail
+                ? order.customerEmail.toLowerCase()
+                : `tel:${order.customerPhone.replace(/\D/g, "")}`;
             const existing = byEmail.get(key);
 
             if (existing) {

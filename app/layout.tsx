@@ -46,6 +46,7 @@ export const metadata: Metadata = {
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import SocialSidebar from "@/components/layout/SocialSidebar";
+import SiteChrome from "@/components/layout/SiteChrome";
 import { SITE_URL } from '@/lib/site';
 
 export default function RootLayout({
@@ -57,13 +58,17 @@ export default function RootLayout({
     <html lang="es" suppressHydrationWarning>
       <body className={`${outfit.variable} ${plusJakarta.variable} antialiased min-h-screen flex flex-col`}>
         <AuthProvider>
-          <Navbar />
+          <SiteChrome>
+            <Navbar />
+          </SiteChrome>
           <main className="flex-grow">
             {children}
           </main>
-          <Footer />
-          <WhatsAppButton />
-          <SocialSidebar />
+          <SiteChrome>
+            <Footer />
+            <WhatsAppButton />
+            <SocialSidebar />
+          </SiteChrome>
         </AuthProvider>
       </body>
     </html>

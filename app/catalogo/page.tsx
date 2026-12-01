@@ -1,91 +1,141 @@
-import ProductCard from '@/components/ui/ProductCard';
-import CatalogFilters from '@/components/catalogo/CatalogFilters';
-import { SlidersHorizontal } from 'lucide-react';
-import { getProducts } from '@/lib/actions/product';
-import Image from 'next/image';
+import type { Metadata } from "next";
+import Image from "next/image";
+import { MessageCircle, Scale, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { getReferencePrices, getSalesCatalog } from "@/lib/sales";
+import { WHATSAPP_NUMBER } from "@/lib/site";
 
-export default async function CatalogPage({
-    searchParams,
-}: {
-    searchParams: { q?: string; category?: string };
-}) {
-    const { q, category } = await searchParams;
-    const { products = [] } = await getProducts(q, category);
+// Reference prices follow what the app registers; refresh every 10 minutes.
+export const revalidate = 600;
 
-    // Dynamic Header Data Config
-    const headerConfig: Record<string, { title: string; desc: string; icon?: string }> = {
-        reproductores: {
-            title: "Cuyes Reproductores",
-            desc: "Genética superior seleccionada para mejorar la productividad de tu granja.",
-            icon: "/icons/cuy.png"
-        },
-        alimento: {
-            title: "Nutrición Especializada",
-            desc: "Alimento balanceado formulado científicamente para cada etapa de crecimiento.",
-            icon: "/icons/saco.png"
-        },
-        accesorios: {
-            title: "Equipamiento Técnico",
-            desc: "Comederos, bebederos y jaulas diseñados para el bienestar y eficiencia.",
-            icon: "/icons/bebedero.png"
-        },
-        medicamentos: {
-            title: "Sanidad Proactiva",
-            desc: "Vitaminas, antibióticos y suplementos para mantener tu crianza sana.",
-            icon: "/icons/productos.png"
-        },
-        default: {
-            title: "Catálogo General",
-            desc: "Explora nuestra selección completa de productos para tu granja de cuyes.",
-            icon: undefined
-        }
-    };
+export const metadata: Metadata = {
+    title: "Cuyes Reproductores",
+    description:
+        "Machos elite listos para empadre y lotes comerciales de hembras y machos. Genética Saosini con envíos a todo el Perú. Pide el catálogo por WhatsApp.",
+};
 
-    const currentConfig = category && headerConfig[category.toLowerCase()] ? headerConfig[category.toLowerCase()] : headerConfig.default;
+const waLink = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+/**
+ * Public guide to the breeding lines. On purpose it shows no stock, cart or
+ * per-animal prices: the full catalog is the private /v/ page, shared by
+ * WhatsApp. Reference prices ("desde S/ X") come from the same data.
+ */
+export default async function CatalogGuidePage() {
+    const [{ eliteFrom, lotFrom }, { elites }] = await Promise.all([getReferencePrices(), getSalesCatalog()]);
+    const photos = elites.filter((e) => !e.sold && e.images[0]).slice(0, 4).map((e) => e.images[0]);
+
+    const lines = [
+        {
+            title: "Machos Elite",
+            desc: "Machos de 1200 a 1500 g, listos para empadre. Cada uno se selecciona y fotografía de forma individual.",
+            points: ["Listos para empadre", "Peso y jaula identificados", "Selección individual"],
+            price: eliteFrom,
+            unit: "por macho",
+            cta: "Quiero ver los machos elite disponibles",
+        },
+        {
+            title: "Lotes Comerciales",
+            desc: "Hembras de 400 a 500 g y machos jóvenes para iniciar o renovar tu plantel. Elige tus ejemplares con el video del corral de la semana.",
+            points: ["Hembras 400–500 g", "Machos jóvenes", "Video semanal del corral"],
+            price: lotFrom,
+            unit: "por unidad",
+            cta: "Quiero ver los lotes comerciales disponibles",
+        },
+    ];
 
     return (
-        <div className="bg-neutral-50 min-h-screen pt-12 pb-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Dynamic Header */}
-                <div className="mb-12 flex flex-col md:flex-row items-center md:items-start text-center md:text-left space-y-6 md:space-y-0 md:space-x-8 bg-white p-8 rounded-3xl shadow-sm border border-neutral-100">
-                    {currentConfig.icon && (
-                        <div className="relative w-32 h-32 shrink-0">
-                            <Image
-                                src={currentConfig.icon}
-                                alt={currentConfig.title}
-                                fill
-                                className="object-contain drop-shadow-md p-2"
-                            />
-                        </div>
-                    )}
-                    <div className="flex-1">
-                        <h1 className="text-4xl md:text-5xl font-display font-bold text-neutral-900 leading-tight">
-                            {currentConfig.title}
-                        </h1>
-                        <p className="text-neutral-500 mt-4 text-xl max-w-2xl leading-relaxed">
-                            {currentConfig.desc}
-                        </p>
-                    </div>
+        <div className="bg-neutral-50">
+            <section className="relative bg-primary-dark text-white overflow-hidden">
+                <Image
+                    src="/images/home/granja-cuyes-reproductores-cusco.webp"
+                    alt="Granja de cuyes reproductores Saosini"
+                    fill
+                    priority
+                    className="object-cover opacity-30"
+                    sizes="100vw"
+                />
+                <div className="relative max-w-5xl mx-auto px-4 py-16 md:py-24 text-center space-y-5">
+                    <h1 className="text-4xl md:text-5xl font-display font-bold">Cuyes Reproductores Saosini</h1>
+                    <p className="text-lg text-white/85 max-w-2xl mx-auto">
+                        Genética seleccionada para productividad. Te enviamos el catálogo actualizado, con fotos, pesos y precios de cada ejemplar, por WhatsApp.
+                    </p>
+                    <a
+                        href={waLink("Hola Granja Saosini, quisiera recibir el catálogo de reproductores.")}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-4 rounded-xl shadow-xl transition-colors"
+                    >
+                        <MessageCircle className="w-5 h-5" />
+                        Pide el catálogo por WhatsApp
+                    </a>
                 </div>
+            </section>
 
-                {/* Filters and Search */}
-                <CatalogFilters />
+            <section className="max-w-6xl mx-auto px-4 py-14 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {lines.map((line) => (
+                    <div key={line.title} className="bg-white rounded-3xl p-8 border border-neutral-100 shadow-sm flex flex-col">
+                        <h2 className="text-2xl font-display font-bold text-neutral-900">{line.title}</h2>
+                        <p className="text-neutral-600 mt-3">{line.desc}</p>
+                        <ul className="mt-5 space-y-2">
+                            {line.points.map((p) => (
+                                <li key={p} className="flex items-center gap-2 text-neutral-700">
+                                    <Sparkles className="w-4 h-4 text-secondary" />
+                                    {p}
+                                </li>
+                            ))}
+                        </ul>
+                        <div className="mt-auto pt-6 flex items-end justify-between gap-4">
+                            {line.price !== null ? (
+                                <p>
+                                    <span className="text-sm text-neutral-500 block">Desde</span>
+                                    <span className="text-3xl font-bold text-primary">S/ {line.price}</span>
+                                    <span className="text-sm text-neutral-500"> {line.unit}</span>
+                                </p>
+                            ) : (
+                                <p className="text-neutral-500">Consulta disponibilidad</p>
+                            )}
+                            <a
+                                href={waLink(`Hola Granja Saosini, ${line.cta.toLowerCase()}.`)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="shrink-0 inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-semibold px-5 py-3 rounded-xl transition-colors"
+                            >
+                                <MessageCircle className="w-4 h-4" />
+                                Consultar
+                            </a>
+                        </div>
+                    </div>
+                ))}
+            </section>
 
-                {/* Products Grid */}
-                {products.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {products.map((product) => (
-                            <ProductCard key={product.id} product={product} />
+            {photos.length > 0 && (
+                <section className="max-w-6xl mx-auto px-4 pb-14">
+                    <h2 className="text-2xl font-display font-bold text-neutral-900 mb-5 text-center">Algunos de nuestros ejemplares</h2>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        {photos.map((src, i) => (
+                            <div key={src} className="relative aspect-square rounded-2xl overflow-hidden bg-neutral-200">
+                                <Image src={src} alt={`Cuy reproductor Saosini ${i + 1}`} fill className="object-cover" sizes="(max-width: 768px) 50vw, 25vw" />
+                            </div>
                         ))}
                     </div>
-                ) : (
-                    <div className="text-center py-20 bg-white rounded-3xl border border-dashed border-neutral-300">
-                        <SlidersHorizontal className="w-12 h-12 text-neutral-300 mx-auto mb-4" />
-                        <h3 className="text-xl font-bold text-neutral-900">No encontramos productos</h3>
-                        <p className="text-neutral-500">Prueba ajustando tus filtros o término de búsqueda.</p>
-                    </div>
-                )}
-            </div>
+                </section>
+            )}
+
+            <section className="bg-white border-t border-neutral-100">
+                <div className="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                    {[
+                        { icon: Scale, title: "Peso verificado", text: "Cada macho elite se pesa y registra antes de ofrecerse." },
+                        { icon: ShieldCheck, title: "Sanidad", text: "Ejemplares criados con manejo sanitario y nutricional técnico." },
+                        { icon: Users, title: "Asesoría", text: "Te acompañamos en el empadre y manejo de tus nuevos reproductores." },
+                    ].map(({ icon: Icon, title, text }) => (
+                        <div key={title} className="space-y-2">
+                            <Icon className="w-8 h-8 text-primary mx-auto" />
+                            <h3 className="font-bold text-neutral-900">{title}</h3>
+                            <p className="text-sm text-neutral-500">{text}</p>
+                        </div>
+                    ))}
+                </div>
+            </section>
         </div>
     );
 }

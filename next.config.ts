@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Private sales page: keep it out of search engines even if a link leaks.
+        source: '/v/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
         source: '/(.*)',
         headers: [
           {
