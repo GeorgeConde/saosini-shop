@@ -43,7 +43,11 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
  */
 export function renderPostContent(content: string): string {
     const looksLikeHtml = HTML_BLOCK_PATTERN.test(content);
-    const html = looksLikeHtml ? content : (marked.parse(content, { async: false }) as string);
+    // Markdown posts have no classes of their own; wrap them so globals.css
+    // can style them (.md-content) without touching the hand-styled HTML posts.
+    const html = looksLikeHtml
+        ? content
+        : `<div class="md-content">${marked.parse(content, { async: false }) as string}</div>`;
 
     return sanitizeHtml(html, SANITIZE_OPTIONS);
 }

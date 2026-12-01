@@ -3,6 +3,8 @@ import { MessageCircle, Scale, ShieldCheck, Sparkles, Users } from "lucide-react
 import { getReferencePrices, getSalesCatalog } from "@/lib/sales";
 import { WHATSAPP_NUMBER } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
+import { REGIONS } from "@/lib/regions";
 
 // Reference prices follow what the app registers; refresh every 10 minutes.
 export const revalidate = 600;
@@ -121,6 +123,27 @@ export default async function CatalogGuidePage() {
                     </div>
                 </section>
             )}
+
+            <section className="max-w-6xl mx-auto px-4 pb-14 grid md:grid-cols-2 gap-6">
+                <div className="bg-white rounded-3xl p-7 border border-neutral-100">
+                    <h2 className="text-xl font-display font-bold text-neutral-900 mb-3">Guías para comprar bien</h2>
+                    <ul className="space-y-2">
+                        <li><Link href="/blog/precio-cuy-reproductor" className="text-primary font-semibold hover:underline">¿Cuánto cuesta un cuy reproductor?</Link></li>
+                        <li><Link href="/blog/machos-elite-o-lotes-comerciales" className="text-primary font-semibold hover:underline">Machos elite o lotes comerciales: ¿qué te conviene?</Link></li>
+                        <li><Link href="/blog/seleccion-y-empadre-como-mejorar-la-genetica-de-tu-granja" className="text-primary font-semibold hover:underline">Selección y empadre: cómo mejorar tu genética</Link></li>
+                    </ul>
+                </div>
+                <div className="bg-white rounded-3xl p-7 border border-neutral-100">
+                    <h2 className="text-xl font-display font-bold text-neutral-900 mb-3">Enviamos a</h2>
+                    <div className="flex flex-wrap gap-2">
+                        {REGIONS.map((r) => (
+                            <Link key={r.slug} href={`/cuyes-reproductores/${r.slug}`} className="px-4 py-2 rounded-full bg-neutral-100 hover:bg-primary hover:text-white text-sm font-semibold text-neutral-700 transition-colors">
+                                {r.name}
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </section>
 
             <section className="bg-white border-t border-neutral-100">
                 <div className="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">

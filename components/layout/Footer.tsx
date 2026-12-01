@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MapPin, MessageCircle, Phone, Truck } from "lucide-react";
 import { BRAND, CONTACT, LOCATIONS, waLink } from "@/lib/site";
 import { SOCIAL_LINKS } from "./SocialIcons";
+import { REGIONS } from "@/lib/regions";
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
@@ -40,6 +41,7 @@ export default function Footer() {
                         <ul className="space-y-3 text-sm">
                             <li><Link href="/catalogo" className="hover:text-secondary-light transition-colors">Cuyes reproductores</Link></li>
                             <li><Link href="/blog" className="hover:text-secondary-light transition-colors">Guía del productor</Link></li>
+                            <li><Link href="/videos" className="hover:text-secondary-light transition-colors">Videos de crianza</Link></li>
                             <li><Link href="/nosotros" className="hover:text-secondary-light transition-colors">Nuestra historia</Link></li>
                             <li><Link href="/contacto" className="hover:text-secondary-light transition-colors">Sedes y contacto</Link></li>
                         </ul>
@@ -52,6 +54,12 @@ export default function Footer() {
                             <li><Link href="/preguntas-frecuentes" className="hover:text-secondary-light transition-colors">Preguntas frecuentes</Link></li>
                             <li><Link href="/envios" className="hover:text-secondary-light transition-colors">Envíos</Link></li>
                             <li><Link href="/terminos" className="hover:text-secondary-light transition-colors">Términos y condiciones</Link></li>
+                        </ul>
+                        <h2 className="text-white font-bold mt-8 mb-4">Enviamos a</h2>
+                        <ul className="flex flex-wrap gap-x-3 gap-y-2 text-sm">
+                            {REGIONS.map((r) => (
+                                <li key={r.slug}><Link href={`/cuyes-reproductores/${r.slug}`} className="hover:text-secondary-light transition-colors">{r.name}</Link></li>
+                            ))}
                         </ul>
                     </nav>
 

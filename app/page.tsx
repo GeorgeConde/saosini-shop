@@ -9,6 +9,8 @@ import HeroSlider from "@/components/home/HeroSlider";
 import ProductCarousel from "@/components/home/ProductCarousel";
 import { waLink } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import { VIDEOS, formatViews } from "@/lib/videos";
+import LiteYouTube from "@/components/video/LiteYouTube";
 
 export const metadata = pageMetadata({
   title: "Granja Saosini | Cuyes reproductores de genética en Cusco",
@@ -23,6 +25,7 @@ export const metadata = pageMetadata({
 
 export default async function Home() {
   const { posts: latestPosts = [] } = await getPublishedPosts(2);
+  const topVideos = [...VIDEOS].sort((a, b) => b.viewsSnapshot - a.viewsSnapshot).slice(0, 3);
   const carouselItems = [
     {
       image: "/icons/cuy.png",
@@ -59,6 +62,31 @@ export default async function Home() {
 
       {/* Dynamic Gallery Section */}
       <DynamicGallery />
+
+      {/* Videos: the channel's most watched guides */}
+      <section className="py-14 bg-neutral-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-wider text-secondary-dark">Canal de YouTube</p>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-neutral-900">Aprende con nuestros videos</h2>
+              <p className="text-neutral-600 mt-2">Los videos más vistos de la granja, con cientos de miles de reproducciones.</p>
+            </div>
+            <Link href="/videos" className="inline-flex items-center gap-2 font-bold text-primary hover:text-primary-dark">
+              Ver todos los videos <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {topVideos.map((v) => (
+              <div key={v.id} className="space-y-3">
+                <LiteYouTube id={v.id} title={v.title} />
+                <h3 className="font-bold text-neutral-900">{v.title}</h3>
+                <p className="text-sm text-neutral-500">{formatViews(v.viewsSnapshot)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
 
       {/* Featured info / About */}

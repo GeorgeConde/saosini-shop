@@ -17,7 +17,8 @@ export default function Navbar() {
     ];
 
     const rightLinks = [
-        { href: "/blog", label: "Guía del Productor" },
+        { href: "/blog", label: "Guía" },
+        { href: "/videos", label: "Videos" },
         { href: "/contacto", label: "Contacto" },
     ];
 
@@ -118,6 +119,10 @@ export default function Navbar() {
 
                             <Link href="/blog" className="block text-lg font-bold text-white uppercase tracking-wide" onClick={() => setIsOpen(false)}>
                                 Guía del Productor
+                            </Link>
+
+                            <Link href="/videos" className="block text-lg font-bold text-white uppercase tracking-wide" onClick={() => setIsOpen(false)}>
+                                Videos
                             </Link>
 
                             <Link href="/contacto" className="block text-lg font-bold text-white uppercase tracking-wide" onClick={() => setIsOpen(false)}>

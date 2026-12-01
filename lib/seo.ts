@@ -143,3 +143,21 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
         })),
     };
 }
+
+export function videoJsonLd(v: { id: string; title: string; description: string; uploadDate: string; durationSeconds: number; viewsSnapshot?: number }) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: v.title,
+        description: v.description || v.title,
+        thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`],
+        uploadDate: v.uploadDate,
+        ...(v.durationSeconds ? { duration: `PT${Math.floor(v.durationSeconds / 60)}M${v.durationSeconds % 60}S` } : {}),
+        contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+        embedUrl: `https://www.youtube.com/embed/${v.id}`,
+        ...(v.viewsSnapshot
+            ? { interactionStatistic: { "@type": "InteractionCounter", interactionType: { "@type": "WatchAction" }, userInteractionCount: v.viewsSnapshot } }
+            : {}),
+        publisher: { "@id": `${SITE_URL}/#organization` },
+    };
+}

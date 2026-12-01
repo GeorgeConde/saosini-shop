@@ -9,6 +9,10 @@ import ShareButtons from '../components/ShareButtons';
 import { renderCustomArticle } from '../components/ContentRegistry';
 import { SITE_URL } from '@/lib/site';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo';
+import { VIDEOS, videoForPost } from '@/lib/videos';
+import { breadcrumbJsonLd, videoJsonLd } from '@/lib/seo';
+import LiteYouTube from '@/components/video/LiteYouTube';
+import GeneticsCta from '../components/GeneticsCta';
 
 // Embedding JSON as a <script> body is safe against script-tag breakout as
 // long as literal "</" sequences are escaped first.
@@ -76,6 +80,12 @@ export default async function BlogPostPage({ params }: Props) {
 
     const renderedContent = customArticle ? '' : renderPostContent(post.content);
 
+    // The YouTube video that goes with this guide: either listed in the video
+    // catalog for this slug or already embedded in the post body.
+    const embeddedIds = [...post.content.matchAll(/(?:youtube(?:-nocookie)?\.com\/embed\/|youtu\.be\/|[?&]v=)([\w-]{11})/g)].map((m) => m[1]);
+    const video = videoForPost(slug) ?? VIDEOS.find((v) => embeddedIds.includes(v.id));
+    const videoAlreadyInBody = video ? embeddedIds.includes(video.id) || Boolean(customArticle) : false;
+
     const appUrl = SITE_URL;
     const canonicalUrl = `${appUrl}/blog/${post.slug}`;
 
@@ -110,7 +120,17 @@ export default async function BlogPostPage({ params }: Props) {
         <article className="bg-neutral-50 min-h-screen font-sans selection:bg-primary/20">
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: toSafeJsonLd(jsonLd) }}
+                dangerouslySetInnerHTML={{
+                    __html: toSafeJsonLd([
+                        jsonLd,
+                        breadcrumbJsonLd([
+                            { name: 'Inicio', path: '/' },
+                            { name: 'Guía del productor', path: '/blog' },
+                            { name: post.title, path: `/blog/${post.slug}` },
+                        ]),
+                        ...(video ? [videoJsonLd(video)] : []),
+                    ]),
+                }}
             />
             {/* CINEMATIC HERO SECTION */}
             <div className="relative h-[80vh] w-full overflow-hidden">
@@ -257,6 +277,15 @@ export default async function BlogPostPage({ params }: Props) {
                                 ">
                                     <div dangerouslySetInnerHTML={{ __html: renderedContent }} />
                                 </div>
+
+                                {video && !videoAlreadyInBody && (
+                                    <section className="mt-12">
+                                        <h2 className="text-2xl font-display font-bold text-neutral-900 mb-4">Mira el video de esta guía</h2>
+                                        <LiteYouTube id={video.id} title={video.title} />
+                                    </section>
+                                )}
+
+                                <GeneticsCta />
 
                                 {/* Share Section */}
                                 <div className="mt-12 pt-8 border-t border-neutral-200 lg:hidden">
