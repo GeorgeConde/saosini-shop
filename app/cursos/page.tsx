@@ -6,6 +6,7 @@ import { formatSoles } from "@/lib/offerings";
 import { breadcrumbJsonLd, courseJsonLd, pageMetadata } from "@/lib/seo";
 import { waLink } from "@/lib/site";
 import JsonLd from "@/components/seo/JsonLd";
+import LeadForm from "@/components/leads/LeadForm";
 
 export const revalidate = 300;
 
@@ -48,8 +49,11 @@ export default async function CoursesPage() {
                         <p className="text-neutral-600 max-w-xl mx-auto">
                             Estamos grabando nuestros primeros cursos. Escríbenos y te avisamos apenas abran las inscripciones.
                         </p>
-                        <a href={waLink("Hola Granja Saosini, avísenme cuando abran los cursos.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-xl">
-                            <MessageCircle className="w-5 h-5" /> Avísame por WhatsApp
+                        <div className="max-w-xl mx-auto text-left">
+                            <LeadForm source="cursos" defaultInterest="cursos" showInterest={false} />
+                        </div>
+                        <a href={waLink("Hola Granja Saosini, avísenme cuando abran los cursos.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-green-700 font-semibold">
+                            <MessageCircle className="w-5 h-5" /> O escríbenos por WhatsApp
                         </a>
                         <p className="text-sm text-neutral-500">
                             Mientras tanto, mira nuestros <Link href="/videos" className="text-primary font-semibold">videos gratuitos</Link>.

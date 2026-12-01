@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import Image from "next/image";
-import { Check, Minus, Plus, ShoppingBag, X, Scale, Tag, Loader2 } from "lucide-react";
+import { Check, Minus, Plus, ShoppingBag, X, Scale, Tag, Loader2, Share2 } from "lucide-react";
 import type { CommercialLot, EliteMale } from "@/lib/sales";
 import { WHATSAPP_NUMBER } from "@/lib/site";
 import { createSalesOrder } from "@/lib/actions/sales-order";
@@ -15,17 +15,21 @@ export default function SalesCatalog({
     token,
     elites,
     lots,
+    prefill,
 }: {
     token: string;
     elites: EliteMale[];
     lots: CommercialLot[];
+    /** Name/phone of the signed-in customer, to skip typing them again. */
+    prefill?: { name: string; phone: string };
 }) {
     const [sort, setSort] = useState<SortKey>("jaula");
     const [selected, setSelected] = useState<Set<string>>(new Set());
     const [quantities, setQuantities] = useState<Record<string, number>>({});
     const [checkoutOpen, setCheckoutOpen] = useState(false);
 
-    const available = elites.filter((e) => !e.sold);
+    const available = elites.filter((e) => !e.sold && !e.reserved);
+    const reserved = elites.filter((e) => !e.sold && e.reserved);
     const sold = elites.filter((e) => e.sold);
 
     const sortedAvailable = useMemo(() => {
@@ -88,10 +92,13 @@ export default function SalesCatalog({
 
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
                     {sortedAvailable.map((e) => (
-                        <EliteCard key={e.id} elite={e} selected={selected.has(e.id)} onToggle={() => toggleElite(e.id)} />
+                        <EliteCard key={e.id} token={token} elite={e} selected={selected.has(e.id)} onToggle={() => toggleElite(e.id)} />
+                    ))}
+                    {reserved.map((e) => (
+                        <EliteCard key={e.id} token={token} elite={e} selected={false} />
                     ))}
                     {sold.map((e) => (
-                        <EliteCard key={e.id} elite={e} selected={false} />
+                        <EliteCard key={e.id} token={token} elite={e} selected={false} />
                     ))}
                 </div>
             </section>
@@ -200,29 +207,34 @@ export default function SalesCatalog({
                     total={total}
                     onClose={() => setCheckoutOpen(false)}
                     onRemoveElite={toggleElite}
+                    prefill={prefill}
                 />
             )}
         </div>
     );
 }
 
-function EliteCard({ elite, selected, onToggle }: { elite: EliteMale; selected: boolean; onToggle?: () => void }) {
-    const content = (
-        <>
-            <div className="relative aspect-square bg-neutral-100">
+function EliteCard({ token, elite, selected, onToggle }: { token: string; elite: EliteMale; selected: boolean; onToggle?: () => void }) {
+    const status = elite.sold ? "sold" : elite.reserved ? "reserved" : "available";
+    const selectable = status === "available" && Boolean(onToggle);
+    const shareHref = `/v/${token}/m/${elite.id}`;
+
+    return (
+        <div className={`bg-white rounded-2xl overflow-hidden border transition-all ${selected ? "border-green-600 ring-2 ring-green-600" : "border-neutral-100 hover:shadow-md"}`}>
+            <button type="button" onClick={selectable ? onToggle : undefined} disabled={!selectable} aria-pressed={selected} aria-label={`Macho elite jaula ${elite.code}`} className="relative block w-full aspect-square bg-neutral-100 text-left">
                 {elite.images[0] && (
                     <Image
                         src={elite.images[0]}
                         alt={`Macho elite jaula ${elite.code}`}
                         fill
-                        className={`object-cover ${elite.sold ? "grayscale opacity-60" : ""}`}
+                        className={`object-cover ${status !== "available" ? "grayscale opacity-60" : ""}`}
                         sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                     />
                 )}
-                {elite.sold && (
+                {status !== "available" && (
                     <span className="absolute inset-0 flex items-center justify-center">
-                        <span className="bg-red-600 text-white font-bold tracking-widest px-4 py-1 rounded-md -rotate-12 shadow">
-                            VENDIDO
+                        <span className={`${status === "sold" ? "bg-red-600" : "bg-amber-500"} text-white font-bold tracking-widest px-4 py-1 rounded-md -rotate-12 shadow`}>
+                            {status === "sold" ? "VENDIDO" : "RESERVADO"}
                         </span>
                     </span>
                 )}
@@ -231,11 +243,9 @@ function EliteCard({ elite, selected, onToggle }: { elite: EliteMale; selected: 
                         <Check className="w-4 h-4" />
                     </span>
                 )}
-                <span className="absolute top-2 left-2 bg-black/70 text-white text-xs font-bold px-2 py-1 rounded-md">
-                    Jaula {elite.code}
-                </span>
-            </div>
-            <div className="p-3 space-y-1">
+                <span className="absolute top-2 left-2 bg-black/70 text-white text-xs font-bold px-2 py-1 rounded-md">Jaula {elite.code}</span>
+            </button>
+            <div className="p-3 space-y-2">
                 <div className="flex items-center justify-between text-sm text-neutral-600">
                     <span className="flex items-center gap-1">
                         <Scale className="w-4 h-4" />
@@ -246,28 +256,19 @@ function EliteCard({ elite, selected, onToggle }: { elite: EliteMale; selected: 
                         {soles(elite.price)}
                     </span>
                 </div>
-                {!elite.sold && (
-                    <p className={`text-center text-sm font-semibold rounded-lg py-1.5 ${selected ? "bg-green-600 text-white" : "bg-primary/10 text-primary"}`}>
-                        {selected ? "En tu pedido" : "Lo quiero"}
-                    </p>
-                )}
+                <div className="flex gap-2">
+                    {selectable && (
+                        <button type="button" onClick={onToggle} className={`flex-1 text-center text-sm font-semibold rounded-lg py-1.5 ${selected ? "bg-green-600 text-white" : "bg-primary/10 text-primary"}`}>
+                            {selected ? "En tu pedido" : "Lo quiero"}
+                        </button>
+                    )}
+                    {status === "reserved" && <p className="flex-1 text-center text-xs text-amber-700 py-1.5">Reservado por otro cliente</p>}
+                    <a href={shareHref} aria-label={`Ver y compartir jaula ${elite.code}`} title="Ver y compartir" className="shrink-0 w-9 h-8 rounded-lg border border-neutral-200 flex items-center justify-center text-neutral-600 hover:text-primary">
+                        <Share2 className="w-4 h-4" />
+                    </a>
+                </div>
             </div>
-        </>
-    );
-
-    const base = "bg-white rounded-2xl overflow-hidden border text-left transition-all";
-    if (elite.sold || !onToggle) {
-        return <div className={`${base} border-neutral-100`}>{content}</div>;
-    }
-    return (
-        <button
-            type="button"
-            onClick={onToggle}
-            aria-pressed={selected}
-            className={`${base} ${selected ? "border-green-600 ring-2 ring-green-600" : "border-neutral-100 hover:shadow-md"}`}
-        >
-            {content}
-        </button>
+        </div>
     );
 }
 
@@ -279,7 +280,9 @@ function CheckoutSheet({
     total,
     onClose,
     onRemoveElite,
+    prefill,
 }: {
+    prefill?: { name: string; phone: string };
     token: string;
     elites: EliteMale[];
     lots: CommercialLot[];
@@ -288,8 +291,8 @@ function CheckoutSheet({
     onClose: () => void;
     onRemoveElite: (id: string) => void;
 }) {
-    const [name, setName] = useState("");
-    const [phone, setPhone] = useState("");
+    const [name, setName] = useState(prefill?.name ?? "");
+    const [phone, setPhone] = useState(prefill?.phone ?? "");
     const [city, setCity] = useState("");
     const [error, setError] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();

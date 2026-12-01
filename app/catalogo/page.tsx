@@ -5,6 +5,7 @@ import { WHATSAPP_NUMBER } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { REGIONS } from "@/lib/regions";
+import LeadForm from "@/components/leads/LeadForm";
 
 // Reference prices follow what the app registers; refresh every 10 minutes.
 export const revalidate = 600;
@@ -142,6 +143,14 @@ export default async function CatalogGuidePage() {
                             </Link>
                         ))}
                     </div>
+                </div>
+            </section>
+
+            <section className="max-w-3xl mx-auto px-4 pb-14">
+                <div className="bg-white rounded-3xl p-7 border border-neutral-100">
+                    <h2 className="text-2xl font-display font-bold text-neutral-900">¿Te avisamos cuando haya nuevos reproductores?</h2>
+                    <p className="text-neutral-600 mt-1 mb-5">Déjanos tu WhatsApp y te enviamos el catálogo apenas tengamos nuevos machos elite o lotes.</p>
+                    <LeadForm source="catalogo" />
                 </div>
             </section>
 

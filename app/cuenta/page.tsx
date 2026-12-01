@@ -15,7 +15,7 @@ export default async function AccountPage() {
     const user = await getSessionUser();
     if (!user) redirect("/login?callbackUrl=/cuenta");
 
-    const [entitlements, payments, offerings] = await Promise.all([
+    const [entitlements, payments, offerings, orders] = await Promise.all([
         prisma.entitlement.findMany({
             where: { userId: user.id, ...activeEntitlementWhere() },
             include: { offering: { include: { course: { select: { slug: true, published: true } } } } },
@@ -28,6 +28,7 @@ export default async function AccountPage() {
             take: 20,
         }),
         prisma.offering.findMany({ where: { active: true }, include: { course: { select: { slug: true, published: true } } }, orderBy: { createdAt: "desc" } }),
+        prisma.order.findMany({ where: { userId: user.id }, include: { items: true }, orderBy: { createdAt: "desc" }, take: 20 }),
     ]);
     const owned = new Set(entitlements.map((e) => e.offeringId));
     const available = offerings.filter((o) => !owned.has(o.id));
@@ -85,6 +86,27 @@ export default async function AccountPage() {
                                 </Link>
                             ))}
                         </div>
+                    </section>
+                )}
+
+                {orders.length > 0 && (
+                    <section>
+                        <h2 className="text-xl font-bold text-neutral-900 mb-4">Mis pedidos de reproductores</h2>
+                        <ul className="bg-white rounded-2xl border border-neutral-100 divide-y divide-neutral-100">
+                            {orders.map((o) => (
+                                <li key={o.id} className="p-4">
+                                    <div className="flex flex-wrap justify-between gap-2">
+                                        <p className="font-semibold text-neutral-900">{o.orderNumber} · {formatSoles(o.total)}</p>
+                                        <span className={`text-sm font-semibold ${o.status === "CANCELLED" ? "text-red-700" : o.status === "PENDING" ? "text-amber-700" : "text-green-700"}`}>
+                                            {o.status === "PENDING" ? "Por coordinar" : o.status === "CANCELLED" ? "Cancelado" : o.status === "DELIVERED" ? "Entregado" : o.status === "SHIPPED" ? "Enviado" : "Confirmado"}
+                                        </span>
+                                    </div>
+                                    <p className="text-sm text-neutral-500">
+                                        {formatDate(o.createdAt)} · {o.items.map((i) => `${(i.productSnapshot as { name?: string } | null)?.name ?? "Producto"}${i.quantity > 1 ? ` ×${i.quantity}` : ""}`).join(", ")}
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
                     </section>
                 )}
 

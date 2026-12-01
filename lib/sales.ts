@@ -23,6 +23,8 @@ export type EliteMale = {
     price: number;
     images: string[];
     sold: boolean;
+    /** Held by someone else's pending order (see RESERVATION_HOURS). */
+    reserved: boolean;
 };
 
 export type CommercialLot = {
@@ -45,18 +47,25 @@ function readEliteTech(value: unknown): EliteTech {
     return value && typeof value === "object" ? (value as EliteTech) : {};
 }
 
+/** How long an elite male stays held after a customer orders it. */
+export const RESERVATION_HOURS = 24;
+
+/** Prisma filter for reservations that still hold their product. */
+export const activeReservationWhere = () => ({ status: "ACTIVE" as const, expiresAt: { gt: new Date() } });
+
 export function isEliteSold(technicalData: unknown, stockQuantity: number): boolean {
     const estado = readEliteTech(technicalData).estado ?? "";
     return estado.trim().toLowerCase() === "vendido" || stockQuantity <= 0;
 }
 
-function toElite(p: {
+export function toElite(p: {
     id: string;
     name: string;
     price: unknown;
     stockQuantity: number;
     technicalData: unknown;
     images: { url: string }[];
+    reservations?: { id: string }[];
 }): EliteMale {
     const tech = readEliteTech(p.technicalData);
     const weight = Number(tech.peso_gramos);
@@ -68,6 +77,7 @@ function toElite(p: {
         price: Number(p.price),
         images: p.images.map((i) => i.url),
         sold: isEliteSold(p.technicalData, p.stockQuantity),
+        reserved: (p.reservations?.length ?? 0) > 0,
     };
 }
 
@@ -75,7 +85,10 @@ export async function getSalesCatalog(): Promise<{ elites: EliteMale[]; lots: Co
     const [eliteRows, lotRows] = await Promise.all([
         prisma.product.findMany({
             where: { type: "REPRODUCTOR_PREMIUM", status: { not: "inactive" } },
-            include: { images: { orderBy: [{ isPrimary: "desc" }, { order: "asc" }] } },
+            include: {
+                images: { orderBy: [{ isPrimary: "desc" }, { order: "asc" }] },
+                reservations: { where: activeReservationWhere(), select: { id: true } },
+            },
         }),
         prisma.product.findMany({
             where: { type: "REPRODUCTOR_COMERCIAL", status: "active" },
@@ -87,14 +100,11 @@ export async function getSalesCatalog(): Promise<{ elites: EliteMale[]; lots: Co
         }),
     ]);
 
-    // Available first, then sold; within each group by cage code (01, 02, …).
+    // Available first, then reserved, then sold; within each group by cage code.
+    const rank = (e: EliteMale) => (e.sold ? 2 : e.reserved ? 1 : 0);
     const elites = eliteRows
         .map(toElite)
-        .sort((a, b) =>
-            a.sold !== b.sold
-                ? Number(a.sold) - Number(b.sold)
-                : a.code.localeCompare(b.code, "es", { numeric: true })
-        );
+        .sort((a, b) => rank(a) - rank(b) || a.code.localeCompare(b.code, "es", { numeric: true }));
 
     const lots = lotRows.map((p) => ({
         id: p.id,
@@ -117,7 +127,7 @@ export async function getSalesCatalog(): Promise<{ elites: EliteMale[]; lots: Co
 /** Public "desde S/ X" figures for the catalog guide page. */
 export async function getReferencePrices(): Promise<{ eliteFrom: number | null; lotFrom: number | null }> {
     const { elites, lots } = await getSalesCatalog();
-    const available = elites.filter((e) => !e.sold).map((e) => e.price);
+    const available = elites.filter((e) => !e.sold && !e.reserved).map((e) => e.price);
     return {
         eliteFrom: available.length ? Math.min(...available) : null,
         lotFrom: lots.length ? Math.min(...lots.map((l) => l.price)) : null,

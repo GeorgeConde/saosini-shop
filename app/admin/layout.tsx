@@ -16,7 +16,9 @@ import {
     Wheat,
     ImageIcon,
     Wallet,
-    GraduationCap
+    GraduationCap,
+    Handshake,
+    BellRing
 } from 'lucide-react';
 
 export default function AdminLayout({
@@ -30,7 +32,9 @@ export default function AdminLayout({
         { name: 'Resumen', icon: <LayoutDashboard className="w-5 h-5" />, href: '/admin' },
         { name: 'Productos', icon: <Package className="w-5 h-5" />, href: '/admin/productos' },
         { name: 'Categorías', icon: <Tag className="w-5 h-5" />, href: '/admin/categorias' },
+        { name: 'Ventas (WhatsApp)', icon: <Handshake className="w-5 h-5" />, href: '/admin/ventas' },
         { name: 'Pedidos', icon: <ShoppingCart className="w-5 h-5" />, href: '/admin/pedidos' },
+        { name: 'Interesados', icon: <BellRing className="w-5 h-5" />, href: '/admin/interesados' },
         { name: 'Clientes', icon: <Users className="w-5 h-5" />, href: '/admin/clientes' },
         { name: 'Blog', icon: <FileText className="w-5 h-5" />, href: '/admin/blog' },
         { name: 'Galería', icon: <ImageIcon className="w-5 h-5" />, href: '/admin/gallery' },
