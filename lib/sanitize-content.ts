@@ -1,21 +1,38 @@
 import { marked } from "marked";
-import DOMPurify from "isomorphic-dompurify";
+import sanitizeHtml from "sanitize-html";
 
 const HTML_BLOCK_PATTERN = /<\/?(div|p|h[1-6]|ul|ol|li|iframe|section|article|table|blockquote|figure|img|span)\b/i;
 
-// Only allow YouTube embeds through — iframes are otherwise stripped by
-// DOMPurify's default config, and we don't want to open up arbitrary
-// third-party iframe embedding just because the blog needs YouTube videos.
-DOMPurify.addHook("uponSanitizeElement", (node, data) => {
-    if (data.tagName === "iframe") {
-        const el = node as unknown as { getAttribute?: (name: string) => string | null; remove: () => void };
-        const src = el.getAttribute?.("src") || "";
-        const isYouTube = /^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com)\//.test(src);
-        if (!isYouTube) {
-            el.remove();
-        }
-    }
-});
+// sanitize-html is pure JS (htmlparser2). isomorphic-dompurify was used before,
+// but it pulls in jsdom, which fails to load in Vercel functions
+// (ERR_REQUIRE_ESM) and took every blog post down with a 500.
+const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
+    allowedTags: sanitizeHtml.defaults.allowedTags.concat([
+        "img", "iframe", "figure", "figcaption", "section", "article",
+        "h1", "h2", "span", "video", "source",
+    ]),
+    allowedAttributes: {
+        // Old posts are Tailwind-styled HTML, so class must survive.
+        "*": ["class", "id"],
+        a: ["href", "name", "target", "rel", "title"],
+        img: ["src", "srcset", "alt", "title", "width", "height", "loading"],
+        iframe: ["src", "width", "height", "title", "allow", "allowfullscreen", "frameborder"],
+        video: ["src", "controls", "poster", "width", "height"],
+        source: ["src", "type"],
+        td: ["colspan", "rowspan"],
+        th: ["colspan", "rowspan", "scope"],
+    },
+    allowedSchemes: ["http", "https", "mailto", "tel"],
+    // Only YouTube embeds: arbitrary third-party iframes are dropped.
+    allowedIframeHostnames: ["www.youtube.com", "youtube.com", "www.youtube-nocookie.com"],
+    allowIframeRelativeUrls: false,
+    transformTags: {
+        a: (tagName, attribs) =>
+            attribs.target === "_blank"
+                ? { tagName, attribs: { ...attribs, rel: "noopener noreferrer" } }
+                : { tagName, attribs },
+    },
+};
 
 /**
  * Older blog posts were authored as raw HTML (Tailwind-styled sections,
@@ -28,8 +45,5 @@ export function renderPostContent(content: string): string {
     const looksLikeHtml = HTML_BLOCK_PATTERN.test(content);
     const html = looksLikeHtml ? content : (marked.parse(content, { async: false }) as string);
 
-    return DOMPurify.sanitize(html, {
-        ADD_TAGS: ["iframe"],
-        ADD_ATTR: ["allow", "allowfullscreen", "frameborder", "target"],
-    });
+    return sanitizeHtml(html, SANITIZE_OPTIONS);
 }

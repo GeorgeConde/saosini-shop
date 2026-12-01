@@ -15,7 +15,6 @@
     "cloudinary": "^2.8.0",
     "clsx": "^2.1.1",
     "embla-carousel-react": "^8.6.0",
-    "isomorphic-dompurify": "^3.21.0",
     "lucide-react": "^0.562.0",
     "marked": "^18.0.7",
     "next": "16.4.6",
@@ -26,6 +25,7 @@
     "react-hook-form": "^7.71.1",
     "recharts": "^3.6.0",
     "resend": "^6.7.0",
+    "sanitize-html": "2.18.2",
     "tailwind-merge": "^3.4.0",
     "zod": "^4.3.5",
     "zustand": "^5.0.10"
@@ -37,6 +37,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.2",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "prisma": "^5.22.0",
