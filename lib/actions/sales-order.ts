@@ -31,6 +31,10 @@ type Result =
     | { success: true; orderNumber: string; message: string }
     | { success: false; error: string };
 
+// Slow links (rural mobile data) can push a few queries past Prisma's 5 s
+// default; the work inside is small, so give it room.
+const TX_OPTIONS = { maxWait: 10_000, timeout: 20_000 };
+
 const soles = (n: number) => `S/ ${n.toFixed(2)}`;
 
 /**
@@ -166,12 +170,13 @@ export async function createSalesOrder(raw: unknown): Promise<Result> {
                     reservations: { create: eliteIds.map((productId) => ({ productId, expiresAt })) },
                 },
             });
-        });
+        }, TX_OPTIONS);
     } catch (e) {
         if (e instanceof Error && e.message === "RESERVED") {
             return { success: false, error: "Uno de los machos que elegiste acaba de ser reservado por otro cliente. Actualiza la página." };
         }
-        throw e;
+        console.error("createSalesOrder transaction failed:", e);
+        return { success: false, error: "No pudimos registrar tu pedido en este momento. Inténtalo otra vez o escríbenos por WhatsApp." };
     }
 
     revalidatePath("/admin/pedidos");

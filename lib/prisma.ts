@@ -1,22 +1,29 @@
 import { PrismaClient } from '@prisma/client'
 
-// PrismaClient is attached to the `global` object in development to prevent
-// exhausting your database connection limit.
-//
-// Learn more:
-// https://pris.ly/d/help/next-js-best-practices
-
 /**
- * DATABASE_URL points at Supabase's session pooler, which allows only a few
- * client connections in total. Prisma's default pool is (2 × CPUs + 1) per
- * instance, so one server on a 20-core machine, a parallel build, or a few
- * Vercel functions could take every slot and lock the site out ("Can't
- * reach database server"). Cap each instance unless the URL sets a limit.
+ * DATABASE_URL points at Supabase's *session* pooler (port 5432), which only
+ * allows a handful of client connections in total: a local server, a build
+ * or a few Vercel functions could take every slot and lock the site out
+ * ("Can't reach database server"). The same host also runs the
+ * *transaction* pooler on port 6543, which shares connections between
+ * requests and is the mode Supabase recommends for serverless. We switch to
+ * it here (pgbouncer=true turns off prepared statements, which that mode
+ * needs) and keep each instance's pool small. Migrations keep using
+ * DIRECT_URL. Set connection_limit or port 6543 in the env to override.
  */
-function databaseUrl(): string | undefined {
-  const raw = process.env.DATABASE_URL
-  if (!raw || /[?&]connection_limit=/.test(raw)) return raw
-  return `${raw}${raw.includes('?') ? '&' : '?'}connection_limit=2`
+export function databaseUrl(raw = process.env.DATABASE_URL): string | undefined {
+  if (!raw) return raw
+  try {
+    const u = new URL(raw)
+    if (u.hostname.endsWith('pooler.supabase.com') && u.port === '5432') {
+      u.port = '6543'
+      u.searchParams.set('pgbouncer', 'true')
+    }
+    if (!u.searchParams.has('connection_limit')) u.searchParams.set('connection_limit', '3')
+    return u.toString()
+  } catch {
+    return raw
+  }
 }
 
 const prismaClientSingleton = () => {
@@ -28,8 +35,10 @@ declare global {
   var prisma: undefined | ReturnType<typeof prismaClientSingleton>
 }
 
+// One client per server process, in production too: bundled server chunks
+// may evaluate this module more than once, and each copy would open its own
+// pool.
 const prisma = globalThis.prisma ?? prismaClientSingleton()
+globalThis.prisma = prisma
 
 export default prisma
-
-if (process.env.NODE_ENV !== 'production') globalThis.prisma = prisma

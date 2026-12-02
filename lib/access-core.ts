@@ -53,7 +53,7 @@ export async function approvePayment(paymentId: string, reviewerId: string | nul
                     paymentId: payment.id,
                 },
             });
-        });
+        }, { maxWait: 10_000, timeout: 20_000 });
         return "ok";
     } catch (e) {
         if (e instanceof Error && e.message === "NOT_PENDING") return "not_pending";

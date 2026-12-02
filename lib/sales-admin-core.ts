@@ -22,5 +22,5 @@ export async function confirmSaleTx(orderId: string, reduceLotStock: boolean) {
         }
         await tx.reservation.updateMany({ where: { orderId, status: "ACTIVE" }, data: { status: "CONFIRMED" } });
         await tx.order.update({ where: { id: orderId }, data: { status: "PROCESSING", paymentStatus: "PAID" } });
-    });
+    }, { maxWait: 10_000, timeout: 20_000 });
 }

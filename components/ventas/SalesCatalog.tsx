@@ -301,14 +301,20 @@ function CheckoutSheet({
         e.preventDefault();
         setError(null);
         startTransition(async () => {
-            const result = await createSalesOrder({
-                token,
-                customerName: name,
-                customerPhone: phone,
-                city,
-                eliteIds: elites.map((x) => x.id),
-                lots: lots.map((l) => ({ id: l.id, quantity: quantities[l.id] })),
-            });
+            let result: Awaited<ReturnType<typeof createSalesOrder>>;
+            try {
+                result = await createSalesOrder({
+                    token,
+                    customerName: name,
+                    customerPhone: phone,
+                    city,
+                    eliteIds: elites.map((x) => x.id),
+                    lots: lots.map((l) => ({ id: l.id, quantity: quantities[l.id] })),
+                });
+            } catch {
+                setError("No pudimos enviar tu pedido. Revisa tu conexión e inténtalo otra vez, o escríbenos por WhatsApp.");
+                return;
+            }
             if (!result.success) {
                 setError(result.error);
                 return;
