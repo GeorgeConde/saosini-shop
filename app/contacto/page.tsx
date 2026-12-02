@@ -18,7 +18,7 @@ export default function ContactPage() {
         <div className="bg-ivory min-h-screen">
             <PageHeader
                 eyebrow="Contacto"
-                title="Contacto y sedes"
+                title={<>Contacto <strong>y sedes</strong></>}
                 text="Compra de reproductores, visitas a la granja y asesoría técnica. Te respondemos por WhatsApp."
             />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">

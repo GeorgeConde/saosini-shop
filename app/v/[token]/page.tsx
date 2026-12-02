@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getSalesCatalog, isValidSalesToken } from "@/lib/sales";
+import Wave from "@/components/ui/Wave";
 import SalesCatalog from "@/components/ventas/SalesCatalog";
 import prisma from "@/lib/prisma";
 import { getSessionUser } from "@/lib/access";
@@ -42,24 +43,18 @@ export default async function PrivateSalesPage({ params }: { params: Promise<{ t
 
     return (
         <div className="min-h-screen bg-neutral-50 text-neutral-900">
-            <header className="relative bg-primary-dark text-white overflow-hidden">
-                <Image
-                    src="/images/home/granja-cuyes-reproductores-cusco.webp"
-                    alt=""
-                    fill
-                    priority
-                    className="object-cover opacity-25"
-                    sizes="100vw"
-                />
+            <header className="relative isolate overflow-hidden bg-gradient-to-b from-[#E9F0E2] to-[#F1F5EC]">
+                <div aria-hidden className="dots absolute left-[3%] top-24 w-44 h-36 text-primary/15 hidden md:block" />
+                <div aria-hidden className="dots absolute right-[3%] top-10 w-44 h-36 text-secondary/40 hidden md:block" />
                 <div className="relative">
                     <div className="h-1 bg-gradient-to-r from-secondary-dark via-secondary to-secondary-dark" />
-                    <div className="max-w-6xl mx-auto px-4 pt-8 pb-10 text-center space-y-4">
-                        <Image src="/images/logo-saosini.svg" alt="Granja Saosini" width={170} height={48} className="mx-auto" priority />
-                        <p className="eyebrow text-secondary justify-center">Catálogo privado</p>
-                        <h1 className="text-4xl md:text-6xl leading-[1.08] max-w-3xl mx-auto">
-                            Genética criada a 4,100 metros, seleccionada uno por uno
+                    <div className="max-w-6xl mx-auto px-4 pt-8 pb-8 text-center space-y-5">
+                        <Image src="/images/logo-saosini-dark.svg" alt="Granja Saosini" width={170} height={48} className="mx-auto" priority />
+                        <p className="eyebrow justify-center">Catálogo privado</p>
+                        <h1 className="title-mix text-[2.6rem] md:text-6xl max-w-4xl mx-auto text-primary-dark">
+                            Genética criada a <strong>4,100 metros</strong>, seleccionada <strong>uno por uno</strong>
                         </h1>
-                        <p className="text-white/80 max-w-2xl mx-auto">
+                        <p className="text-neutral-600 max-w-2xl mx-auto">
                             Machos elite y lotes de hembras para mejorar el peso, la precocidad y la producción de tu granja.
                             Lo que ves aquí es lo que hay hoy en nuestros galpones.
                         </p>
@@ -70,19 +65,53 @@ export default async function PrivateSalesPage({ params }: { params: Promise<{ t
                                 </span>
                             )}
                             {soldCount > 0 && (
-                                <span className="bg-white/15 px-3 py-1 rounded-full">{soldCount} ya vendidos de esta selección</span>
+                                <span className="bg-white px-3 py-1 rounded-full ring-1 ring-neutral-200">{soldCount} ya vendidos de esta selección</span>
                             )}
-                            <span className="bg-white/15 px-3 py-1 rounded-full">Actualizado al {updatedAt}</span>
+                            <span className="bg-white px-3 py-1 rounded-full ring-1 ring-neutral-200">Actualizado al {updatedAt}</span>
                         </div>
-                        <a href="#catalogo" className="btn-secondary px-8 py-3.5">
+                        <a href="#catalogo" className="btn-primary px-8 py-3.5">
                             Ver reproductores disponibles
                         </a>
-                        <div className="pt-4">
-                            <TrustStats />
-                        </div>
                     </div>
                 </div>
+
+                {/* Real galpón with a real cuy on its podium */}
+                <div className="relative h-[300px] sm:h-[380px] md:h-[420px]">
+                    <Image
+                        src="/images/home/granja-cuyes-reproductores-cusco.webp"
+                        alt="Pozas de cuyes en el galpón de la Granja Saosini"
+                        fill
+                        priority
+                        sizes="100vw"
+                        className="object-cover object-[center_60%] -z-10"
+                    />
+                    <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-[#F1F5EC] to-transparent" />
+                    <div className="absolute inset-x-0 bottom-14 sm:bottom-20 flex justify-center">
+                        <div className="relative w-[78%] sm:w-[52%] md:w-[38%] max-w-[460px]">
+                            <Image
+                                src="/images/fresh/cuy-recorte-2.webp"
+                                alt="Cuy reproductor de la Granja Saosini (foto real)"
+                                width={1400}
+                                height={736}
+                                sizes="(max-width: 640px) 66vw, 400px"
+                                className="relative z-10 w-[84%] mx-auto h-auto drop-shadow-[0_16px_14px_rgba(4,23,12,0.35)] -mb-5 sm:-mb-6"
+                            />
+                            <div aria-hidden className="relative">
+                                <div className="absolute -bottom-3 inset-x-[6%] h-8 rounded-[50%] bg-black/45 blur-xl" />
+                                <div className="relative h-16 sm:h-24 bg-gradient-to-r from-[#A9BA9C] via-[#F7FAF3] to-[#A9BA9C] rounded-b-[50%_28%]">
+                                    <div className="absolute inset-x-0 top-5 h-2 bg-gradient-to-r from-secondary-dark via-secondary to-secondary-dark" />
+                                    <div className="absolute inset-x-0 -top-7 sm:-top-8 h-14 sm:h-16 rounded-[50%] bg-gradient-to-b from-[#DCE6D2] to-white ring-[3px] ring-white shadow-[inset_0_6px_14px_rgba(4,23,12,0.12)]" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <Wave className="text-neutral-50" />
+                </div>
             </header>
+
+            <div className="relative z-10 -mt-6 sm:-mt-10 px-4">
+                <TrustStats />
+            </div>
 
             <WhyUs />
 

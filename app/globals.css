@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 /*
- * Saosini "fresh agro" design system (2026-12-02, v3).
- * Near-black forest green with a fresh lime accent on a light background,
- * Poppins for headings and Inter for text, soft rounded cards. Every page
- * reads these tokens. tailwind.config.ts is NOT loaded by Tailwind 4 (no
+ * Saosini "granja" design system (2026-12-02, v4).
+ * Light and airy: white and soft sage backgrounds, forest green text and
+ * pill buttons, a lime accent, Barlow headings (uppercase titles mix light
+ * and bold via .title-mix) and Inter for text. Real farm photos with wave
+ * edges and dotted decoration. Every page reads these tokens. tailwind.config.ts is NOT loaded by Tailwind 4 (no
  * @config): edit the tokens here.
  *   primary   = forest greens (dark sections, text links)
  *   secondary = lime accent (buttons, highlights, icons)
@@ -72,7 +73,7 @@ body {
   h6 {
     @apply font-display;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
 
   ::selection {
@@ -82,14 +83,33 @@ body {
 }
 
 @layer components {
-/* Small accent label above section titles: <p className="eyebrow">…</p> */
+/* Small uppercase label above titles: <p className="eyebrow">…</p> */
 .eyebrow {
-  @apply inline-flex items-center gap-2 text-sm font-semibold text-secondary-dark;
+  @apply inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-secondary-dark;
 }
 
 .eyebrow::before {
   content: "";
-  @apply block w-2 h-2 rounded-full bg-secondary;
+  @apply block w-6 h-0.5 rounded-full bg-secondary;
+}
+
+/* Uppercase title mixing weights: <h2 className="title-mix">Cuyes <strong>elite</strong></h2> */
+.title-mix {
+  @apply font-display uppercase;
+  font-weight: 300;
+  letter-spacing: -0.005em;
+  line-height: 1.02;
+}
+
+.title-mix strong,
+.title-mix b {
+  font-weight: 700;
+}
+
+/* Dotted decoration; color comes from text-* on the element */
+.dots {
+  background-image: radial-gradient(currentColor 1.6px, transparent 1.8px);
+  background-size: 16px 16px;
 }
 
 .glass {
@@ -97,15 +117,15 @@ body {
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 bg-primary text-white px-6 py-3 rounded-lg font-semibold transition-colors hover:bg-primary-light;
+  @apply inline-flex items-center justify-center gap-2 bg-primary text-white px-7 py-3 rounded-full font-semibold transition-colors hover:bg-primary-light;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 bg-secondary text-primary-dark px-6 py-3 rounded-lg font-semibold transition-colors hover:bg-accent-light;
+  @apply inline-flex items-center justify-center gap-2 bg-secondary text-primary-dark px-7 py-3 rounded-full font-semibold transition-colors hover:bg-accent-light;
 }
 
 .btn-outline {
-  @apply inline-flex items-center justify-center gap-2 border border-current px-6 py-3 rounded-lg font-semibold transition-colors;
+  @apply inline-flex items-center justify-center gap-2 border border-current px-7 py-3 rounded-full font-semibold transition-colors;
 }
 }
 

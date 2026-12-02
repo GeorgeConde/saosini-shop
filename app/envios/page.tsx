@@ -13,7 +13,7 @@ export default function EnviosPage() {
         <div className="bg-ivory min-h-screen">
             <PageHeader
                 eyebrow="Envíos"
-                title="Políticas de envío"
+                title={<>Políticas <strong>de envío</strong></>}
                 text="Entregamos al sur del Perú y Lima con el cuidado que tus animales merecen."
             />
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">

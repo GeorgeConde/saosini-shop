@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 export default function TerminosPage() {
     return (
         <div className="bg-ivory min-h-screen">
-            <PageHeader eyebrow="Legal" title="Términos y condiciones" text="Última actualización: febrero 2026" />
+            <PageHeader eyebrow="Legal" title={<>Términos <strong>y condiciones</strong></>} text="Última actualización: febrero 2026" />
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 
                 <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-neutral-100 space-y-10">

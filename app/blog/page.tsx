@@ -43,7 +43,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
         <div className="bg-ivory min-h-screen">
             <PageHeader
                 eyebrow="Guía del productor"
-                title={<>Crianza de cuyes,<span className="sr-only">: guía</span> paso a paso</>}
+                title={<>Crianza de cuyes,<span className="sr-only">: guía</span> <strong>paso a paso</strong></>}
                 text="Guías técnicas y prácticas sobre alimentación, reproducción, sanidad y galpones, escritas desde nuestra experiencia criando a 4,100 metros."
                 image="/images/home/crianza-tecnica-cuyes-jaulas.webp"
             />

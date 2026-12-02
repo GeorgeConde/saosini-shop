@@ -84,7 +84,7 @@ export default function FAQPage() {
             <JsonLd data={faqJsonLd(all)} />
             <PageHeader
                 eyebrow="Ayuda"
-                title="Preguntas frecuentes"
+                title={<>Preguntas <strong>frecuentes</strong></>}
                 text="Reproductores, pedidos, envíos, garantía y formas de pago."
             />
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">

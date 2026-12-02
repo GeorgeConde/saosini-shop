@@ -32,7 +32,7 @@ export default function AboutPage() {
         <div className="bg-ivory">
             <PageHeader
                 eyebrow="Nuestra historia"
-                title="Criamos genética de cuyes en lo alto de los Andes"
+                title={<>Criamos genética de cuyes <strong>en lo alto de los Andes</strong></>}
                 text="Desde 2020 seleccionamos reproductores en Layo, Canas, a 4,100 metros. Donde el frío es extremo, solo los animales más fuertes y productivos llegan a reproducción."
                 image="/images/home/granja-cuyes-reproductores-cusco.webp"
             />
@@ -40,7 +40,7 @@ export default function AboutPage() {
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
                 <div>
                     <p className="eyebrow">Quiénes somos</p>
-                    <h2 className="mt-4 text-3xl md:text-[2.75rem] leading-tight text-neutral-900">Una granja de productores, para productores</h2>
+                    <h2 className="title-mix mt-4 text-4xl md:text-5xl text-primary-dark">Una granja de productores, <strong>para productores</strong></h2>
                     <div className="mt-6 space-y-4 text-lg text-neutral-600 leading-relaxed">
                         <p>
                             <strong className="text-neutral-900">Granja Saosini</strong> nació en Cusco para hacer de la crianza de cuyes una
@@ -96,7 +96,7 @@ export default function AboutPage() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 grid lg:grid-cols-2 gap-12 items-center">
                     <div>
                         <p className="eyebrow text-secondary">Visítanos</p>
-                        <h2 className="mt-4 text-3xl md:text-[2.75rem] leading-tight text-white">Conoce la granja en persona</h2>
+                        <h2 className="title-mix mt-4 text-4xl md:text-5xl text-white">Conoce la granja <strong>en persona</strong></h2>
                         <p className="mt-5 text-lg text-white/70">
                             Agenda una visita para conocer nuestras instalaciones, los ejemplares y cómo los criamos.
                         </p>

@@ -35,7 +35,7 @@ export default async function CoursesPage() {
             />
             <PageHeader
                 eyebrow="Cursos Saosini"
-                title="Cursos de crianza de cuyes"
+                title={<>Cursos de <strong>crianza de cuyes</strong></>}
                 text="Aprende lo que aplicamos cada día en nuestra granja a 4,100 m: genética, alimentación, sanidad y manejo, con videos paso a paso."
             />
 

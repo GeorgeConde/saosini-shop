@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 export default function ToolsHub() {
     return (
         <div className="bg-ivory min-h-screen">
-            <PageHeader eyebrow="Herramientas" title="Herramientas para tu granja" text="Estamos preparando esta sección." />
+            <PageHeader eyebrow="Herramientas" title={<>Herramientas <strong>para tu granja</strong></>} text="Estamos preparando esta sección." />
             <div className="max-w-3xl mx-auto px-4 py-20">
                 <div className="rounded-3xl border border-dashed border-neutral-300 bg-white p-12 text-center">
                     <span className="mx-auto w-14 h-14 rounded-2xl bg-secondary-light text-secondary-dark flex items-center justify-center">

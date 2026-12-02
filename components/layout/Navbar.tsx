@@ -36,14 +36,14 @@ export default function Navbar() {
     }
 
     const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
-    const iconBtn = "w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white/80 hover:text-secondary hover:border-secondary/60 transition-colors";
+    const iconBtn = "w-10 h-10 rounded-full border border-neutral-200 flex items-center justify-center text-neutral-700 hover:text-primary hover:border-primary/40 transition-colors";
 
     return (
-        <header className="sticky top-0 z-50 bg-primary-dark/95 backdrop-blur-md border-b border-white/5">
+        <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200/70">
             <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Principal">
                 <div className="flex items-center justify-between h-18 gap-6">
                     <Link href="/" className="shrink-0" aria-label="Granja Saosini, inicio">
-                        <Image src="/images/logo-saosini.svg" alt="Granja Saosini" width={140} height={40} priority />
+                        <Image src="/images/logo-saosini-dark.svg" alt="Granja Saosini" width={140} height={40} priority />
                     </Link>
 
                     <ul className="hidden xl:flex items-center gap-1">
@@ -51,7 +51,7 @@ export default function Navbar() {
                             <li key={link.href}>
                                 <Link
                                     href={link.href}
-                                    className={`relative block whitespace-nowrap px-3.5 py-2 text-sm font-medium transition-colors ${isActive(link.href) ? "text-secondary" : "text-white/75 hover:text-white"}`}
+                                    className={`relative block whitespace-nowrap px-3.5 py-2 text-[13px] font-semibold uppercase tracking-wider transition-colors ${isActive(link.href) ? "text-primary" : "text-neutral-600 hover:text-primary"}`}
                                 >
                                     {link.label}
                                     {isActive(link.href) && <span className="absolute left-3.5 right-3.5 -bottom-1 h-0.5 rounded-full bg-secondary" />}
@@ -72,7 +72,7 @@ export default function Navbar() {
                                 <LogOut className="w-[18px] h-[18px]" />
                             </button>
                         )}
-                        <Link href="/catalogo" className="hidden xl:inline-flex btn-secondary py-2.5 px-5 text-sm ml-1">
+                        <Link href="/catalogo" className="hidden xl:inline-flex btn-primary py-2.5 px-5 text-sm ml-1">
                             Ver reproductores
                         </Link>
                         <button
@@ -88,13 +88,13 @@ export default function Navbar() {
             </nav>
 
             {isOpen && (
-                <div className="xl:hidden bg-primary-dark border-t border-white/10 h-[calc(100dvh-4.5rem)] overflow-y-auto">
+                <div className="xl:hidden bg-white border-t border-neutral-200 h-[calc(100dvh-4.5rem)] overflow-y-auto">
                     <ul className="px-6 py-4">
                         {LINKS.map((link) => (
                             <li key={link.href}>
                                 <Link
                                     href={link.href}
-                                    className={`flex items-center justify-between py-4 border-b border-white/10 font-display text-xl ${isActive(link.href) ? "text-secondary" : "text-white"}`}
+                                    className={`flex items-center justify-between py-4 border-b border-neutral-200 font-display text-xl font-semibold uppercase ${isActive(link.href) ? "text-secondary-dark" : "text-primary-dark"}`}
                                 >
                                     {link.label}
                                 </Link>
@@ -102,11 +102,11 @@ export default function Navbar() {
                         ))}
                     </ul>
                     <div className="px-6 pb-10 pt-2 space-y-3">
-                        <a href={waLink(WA_TEXT)} target="_blank" rel="noopener noreferrer" className="btn-secondary w-full py-3.5">
+                        <a href={waLink(WA_TEXT)} target="_blank" rel="noopener noreferrer" className="btn-primary w-full py-3.5">
                             <MessageCircle className="w-5 h-5" /> Escríbenos por WhatsApp
                         </a>
                         {session && (
-                            <button onClick={() => signOut({ callbackUrl: "/" })} className="w-full flex items-center justify-center gap-2 py-3 text-white/60 text-sm">
+                            <button onClick={() => signOut({ callbackUrl: "/" })} className="w-full flex items-center justify-center gap-2 py-3 text-neutral-500 text-sm">
                                 <LogOut className="w-4 h-4" /> Cerrar sesión
                             </button>
                         )}

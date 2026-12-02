@@ -52,7 +52,7 @@ export default async function CatalogGuidePage() {
         <div className="bg-ivory">
             <PageHeader
                 eyebrow="Reproductores Saosini"
-                title="Cuyes reproductores de genética seleccionada"
+                title={<>Cuyes reproductores de <strong>genética seleccionada</strong></>}
                 text="Machos elite y lotes de hembras criados a 4,100 m. Te enviamos el catálogo actualizado, con fotos, pesos y precios de cada ejemplar, por WhatsApp."
                 image="/images/home/granja-cuyes-reproductores-cusco.webp"
             >

@@ -39,7 +39,7 @@ function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string
     return (
         <div className="text-center max-w-2xl mx-auto mb-8">
             <p className="eyebrow justify-center mb-3">{eyebrow}</p>
-            <h2 className="text-2xl md:text-3xl font-display font-bold text-neutral-900">{title}</h2>
+            <h2 className="text-3xl md:text-4xl font-display font-bold uppercase text-primary-dark">{title}</h2>
             {text && <p className="text-neutral-600 mt-2">{text}</p>}
         </div>
     );
@@ -49,10 +49,10 @@ export function TrustStats() {
     return (
         <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 max-w-3xl mx-auto">
             {TRUST_STATS.map((s) => (
-                <div key={s.label} className="bg-white/10 rounded-xl px-3 py-3 text-center">
+                <div key={s.label} className="bg-white rounded-2xl px-3 py-3.5 text-center shadow-lg shadow-primary-dark/5 ring-1 ring-neutral-200/70">
                     <dt className="sr-only">{s.label}</dt>
-                    <dd className="text-xl sm:text-2xl font-display font-bold text-secondary">{s.value}</dd>
-                    <dd className="text-xs text-white/75">{s.label}</dd>
+                    <dd className="text-xl sm:text-2xl font-display font-bold text-primary-dark">{s.value}</dd>
+                    <dd className="text-xs text-neutral-500">{s.label}</dd>
                 </div>
             ))}
         </dl>
