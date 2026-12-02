@@ -58,7 +58,7 @@ export default function SalesCatalog({
     const itemCount = chosenElites.length + chosenLots.reduce((s, l) => s + quantities[l.id], 0);
 
     return (
-        <div className="pb-32">
+        <div className="pb-4">
             {/* ===== Machos Elite ===== */}
             <section className="max-w-6xl mx-auto px-4 pt-8">
                 <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-5">

@@ -6,6 +6,7 @@ import SalesCatalog from "@/components/ventas/SalesCatalog";
 import prisma from "@/lib/prisma";
 import { getSessionUser } from "@/lib/access";
 import LeadForm from "@/components/leads/LeadForm";
+import { FarmTour, Guarantees, HowToBuy, SalesFaq, SelectionProcess, Testimonials, TrustStats, WhyUs } from "@/components/ventas/TrustSections";
 
 // Stock and sold status change from the app at any time: always render fresh.
 export const dynamic = "force-dynamic";
@@ -30,7 +31,9 @@ export default async function PrivateSalesPage({ params }: { params: Promise<{ t
         ? await prisma.user.findUnique({ where: { id: sessionUser.id }, select: { name: true, phone: true } })
         : null;
     const prefill = account ? { name: account.name ?? "", phone: account.phone ?? "" } : undefined;
-    const noEliteAvailable = !elites.some((e) => !e.sold && !e.reserved);
+    const eliteAvailableCount = elites.filter((e) => !e.sold && !e.reserved).length;
+    const noEliteAvailable = eliteAvailableCount === 0;
+    const soldCount = elites.filter((e) => e.sold).length;
     const updatedAt = new Intl.DateTimeFormat("es-PE", {
         day: "numeric",
         month: "long",
@@ -39,23 +42,60 @@ export default async function PrivateSalesPage({ params }: { params: Promise<{ t
 
     return (
         <div className="min-h-screen bg-neutral-50 text-neutral-900">
-            <header className="bg-primary-dark text-white">
-                <div className="h-1 bg-gradient-to-r from-secondary-dark via-secondary to-secondary-dark" />
-                <div className="max-w-6xl mx-auto px-4 py-8 text-center space-y-3">
-                    <Image
-                        src="/images/logo-saosini.svg"
-                        alt="Granja Saosini"
-                        width={170}
-                        height={48}
-                        className="mx-auto"
-                        priority
-                    />
-                    <h1 className="text-2xl md:text-3xl font-display font-bold">Catálogo de Reproductores</h1>
-                    <p className="text-white/70 text-sm">Disponibilidad actualizada al {updatedAt}</p>
+            <header className="relative bg-primary-dark text-white overflow-hidden">
+                <Image
+                    src="/images/home/granja-cuyes-reproductores-cusco.webp"
+                    alt=""
+                    fill
+                    priority
+                    className="object-cover opacity-20"
+                    sizes="100vw"
+                />
+                <div className="relative">
+                    <div className="h-1 bg-gradient-to-r from-secondary-dark via-secondary to-secondary-dark" />
+                    <div className="max-w-6xl mx-auto px-4 pt-8 pb-10 text-center space-y-4">
+                        <Image src="/images/logo-saosini.svg" alt="Granja Saosini" width={170} height={48} className="mx-auto" priority />
+                        <p className="text-xs font-bold tracking-widest uppercase text-secondary">Catálogo privado de reproductores</p>
+                        <h1 className="text-3xl md:text-5xl font-display font-bold leading-tight max-w-3xl mx-auto">
+                            Genética criada a 4,100 metros, seleccionada uno por uno
+                        </h1>
+                        <p className="text-white/80 max-w-2xl mx-auto">
+                            Machos elite y lotes de hembras para mejorar el peso, la precocidad y la producción de tu granja.
+                            Lo que ves aquí es lo que hay hoy en nuestros galpones.
+                        </p>
+                        <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
+                            {eliteAvailableCount > 0 && (
+                                <span className="bg-green-600 text-white font-semibold px-3 py-1 rounded-full">
+                                    {eliteAvailableCount} {eliteAvailableCount === 1 ? "macho elite disponible" : "machos elite disponibles"}
+                                </span>
+                            )}
+                            {soldCount > 0 && (
+                                <span className="bg-white/15 px-3 py-1 rounded-full">{soldCount} ya vendidos de esta selección</span>
+                            )}
+                            <span className="bg-white/15 px-3 py-1 rounded-full">Actualizado al {updatedAt}</span>
+                        </div>
+                        <a href="#catalogo" className="inline-block bg-secondary hover:bg-secondary-dark text-primary-dark font-bold px-8 py-3 rounded-xl shadow-lg">
+                            Ver reproductores disponibles
+                        </a>
+                        <div className="pt-4">
+                            <TrustStats />
+                        </div>
+                    </div>
                 </div>
             </header>
 
-            <SalesCatalog token={token} elites={elites} lots={lots} prefill={prefill} />
+            <WhyUs />
+
+            <div id="catalogo" className="scroll-mt-4">
+                <SalesCatalog token={token} elites={elites} lots={lots} prefill={prefill} />
+            </div>
+
+            <FarmTour />
+            <SelectionProcess />
+            <Testimonials />
+            <Guarantees />
+            <HowToBuy />
+            <SalesFaq />
 
             <section className="max-w-3xl mx-auto px-4 pb-32">
                 <div className="bg-white rounded-3xl p-6 border border-neutral-100">
