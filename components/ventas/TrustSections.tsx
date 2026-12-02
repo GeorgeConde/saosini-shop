@@ -38,7 +38,7 @@ const ICONS: Record<string, LucideIcon> = { Camera, Clock, MapPin, MessageCircle
 function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
     return (
         <div className="text-center max-w-2xl mx-auto mb-8">
-            <p className="text-xs font-bold tracking-widest uppercase text-primary mb-2">{eyebrow}</p>
+            <p className="eyebrow justify-center mb-3">{eyebrow}</p>
             <h2 className="text-2xl md:text-3xl font-display font-bold text-neutral-900">{title}</h2>
             {text && <p className="text-neutral-600 mt-2">{text}</p>}
         </div>
@@ -157,7 +157,7 @@ export function SelectionProcess() {
             <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {SELECTION_STEPS.map((step, i) => (
                     <li key={step.title} className="relative bg-white rounded-2xl p-5 border border-neutral-100">
-                        <span className="absolute -top-3 left-5 w-8 h-8 rounded-full bg-primary text-white font-bold flex items-center justify-center shadow">
+                        <span className="absolute -top-4 left-5 w-9 h-9 rounded-full bg-primary-dark text-secondary font-display text-lg flex items-center justify-center">
                             {i + 1}
                         </span>
                         <h3 className="font-bold text-neutral-900 mt-3">{step.title}</h3>
@@ -200,7 +200,7 @@ export function Guarantees() {
         <section className="bg-primary-dark text-white py-14">
             <div className="max-w-6xl mx-auto px-4">
                 <div className="text-center max-w-2xl mx-auto mb-8">
-                    <p className="text-xs font-bold tracking-widest uppercase text-secondary mb-2">Compra con confianza</p>
+                    <p className="eyebrow text-secondary justify-center mb-3">Compra con confianza</p>
                     <h2 className="text-2xl md:text-3xl font-display font-bold">Tu inversión está protegida</h2>
                 </div>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -227,7 +227,7 @@ export function HowToBuy() {
             <ol className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 {BUY_STEPS.map((s, i) => (
                     <li key={s.title} className="text-center">
-                        <span className="mx-auto w-12 h-12 rounded-full bg-green-600 text-white text-lg font-bold flex items-center justify-center">
+                        <span className="mx-auto w-12 h-12 rounded-full border border-secondary text-secondary-dark font-display text-xl flex items-center justify-center">
                             {i + 1}
                         </span>
                         <h3 className="font-bold text-neutral-900 mt-3">{s.title}</h3>
@@ -236,7 +236,7 @@ export function HowToBuy() {
                 ))}
             </ol>
             <div className="text-center mt-8">
-                <a href="#catalogo" className="inline-block bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-xl">
+                <a href="#catalogo" className="btn-primary px-8">
                     Elegir mis reproductores
                 </a>
             </div>

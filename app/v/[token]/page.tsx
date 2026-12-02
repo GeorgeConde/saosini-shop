@@ -48,15 +48,15 @@ export default async function PrivateSalesPage({ params }: { params: Promise<{ t
                     alt=""
                     fill
                     priority
-                    className="object-cover opacity-20"
+                    className="object-cover opacity-25"
                     sizes="100vw"
                 />
                 <div className="relative">
                     <div className="h-1 bg-gradient-to-r from-secondary-dark via-secondary to-secondary-dark" />
                     <div className="max-w-6xl mx-auto px-4 pt-8 pb-10 text-center space-y-4">
                         <Image src="/images/logo-saosini.svg" alt="Granja Saosini" width={170} height={48} className="mx-auto" priority />
-                        <p className="text-xs font-bold tracking-widest uppercase text-secondary">Catálogo privado de reproductores</p>
-                        <h1 className="text-3xl md:text-5xl font-display font-bold leading-tight max-w-3xl mx-auto">
+                        <p className="eyebrow text-secondary justify-center">Catálogo privado</p>
+                        <h1 className="text-4xl md:text-6xl leading-[1.08] max-w-3xl mx-auto">
                             Genética criada a 4,100 metros, seleccionada uno por uno
                         </h1>
                         <p className="text-white/80 max-w-2xl mx-auto">
@@ -65,7 +65,7 @@ export default async function PrivateSalesPage({ params }: { params: Promise<{ t
                         </p>
                         <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
                             {eliteAvailableCount > 0 && (
-                                <span className="bg-green-600 text-white font-semibold px-3 py-1 rounded-full">
+                                <span className="bg-secondary text-primary-dark font-semibold px-3 py-1 rounded-full">
                                     {eliteAvailableCount} {eliteAvailableCount === 1 ? "macho elite disponible" : "machos elite disponibles"}
                                 </span>
                             )}
@@ -74,7 +74,7 @@ export default async function PrivateSalesPage({ params }: { params: Promise<{ t
                             )}
                             <span className="bg-white/15 px-3 py-1 rounded-full">Actualizado al {updatedAt}</span>
                         </div>
-                        <a href="#catalogo" className="inline-block bg-secondary hover:bg-secondary-dark text-primary-dark font-bold px-8 py-3 rounded-xl shadow-lg">
+                        <a href="#catalogo" className="btn-secondary text-primary-dark hover:text-white px-8 py-3.5">
                             Ver reproductores disponibles
                         </a>
                         <div className="pt-4">

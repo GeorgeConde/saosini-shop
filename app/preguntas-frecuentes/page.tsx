@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ChevronDown, CreditCard, HelpCircle, MapPin, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
+import PageHeader from "@/components/layout/PageHeader";
+import { ChevronDown, CreditCard, MapPin, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { CONTACT, waLink } from "@/lib/site";
 import JsonLd from "@/components/seo/JsonLd";
@@ -79,32 +80,29 @@ export default function FAQPage() {
     const all = SECTIONS.flatMap((s) => s.items);
 
     return (
-        <div className="bg-neutral-50 min-h-screen py-16">
+        <div className="bg-ivory min-h-screen">
             <JsonLd data={faqJsonLd(all)} />
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-16">
-                    <div className="inline-flex items-center justify-center p-3 bg-secondary/20 rounded-2xl mb-6">
-                        <HelpCircle className="w-8 h-8 text-secondary-dark" />
-                    </div>
-                    <h1 className="text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-4">Preguntas frecuentes</h1>
-                    <p className="text-xl text-neutral-600">Reproductores, pedidos, envíos, garantía y formas de pago.</p>
-                </div>
-
-                <div className="space-y-8">
+            <PageHeader
+                eyebrow="Ayuda"
+                title="Preguntas frecuentes"
+                text="Reproductores, pedidos, envíos, garantía y formas de pago."
+            />
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div className="space-y-12">
                     {SECTIONS.map(({ title, Icon, items }) => (
-                        <section key={title} className="bg-white rounded-3xl p-8 shadow-sm border border-neutral-100">
-                            <div className="flex items-center gap-3 mb-6">
-                                <Icon className="w-6 h-6 text-primary" />
-                                <h2 className="text-2xl font-bold text-neutral-900">{title}</h2>
+                        <section key={title}>
+                            <div className="flex items-center gap-3 mb-5">
+                                <Icon className="w-5 h-5 text-secondary-dark" />
+                                <h2 className="text-2xl text-neutral-900">{title}</h2>
                             </div>
-                            <div className="space-y-4">
+                            <div className="divide-y divide-neutral-200 border-y border-neutral-200">
                                 {items.map((f) => (
                                     <details key={f.question} className="group [&_summary::-webkit-details-marker]:hidden">
-                                        <summary className="flex cursor-pointer items-center justify-between gap-2 rounded-lg bg-neutral-50 p-4 text-neutral-900 transition hover:bg-neutral-100">
-                                            <h3 className="font-medium">{f.question}</h3>
-                                            <ChevronDown className="h-5 w-5 shrink-0 transition duration-300 group-open:-rotate-180" />
+                                        <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 text-neutral-900 transition-colors hover:text-primary">
+                                            <h3 className="font-sans text-base font-semibold tracking-normal">{f.question}</h3>
+                                            <ChevronDown className="h-5 w-5 shrink-0 text-neutral-400 transition duration-300 group-open:-rotate-180" />
                                         </summary>
-                                        <p className="mt-4 px-4 leading-relaxed text-neutral-700">{f.answer}</p>
+                                        <p className="pb-5 leading-relaxed text-neutral-600">{f.answer}</p>
                                     </details>
                                 ))}
                             </div>
@@ -112,14 +110,14 @@ export default function FAQPage() {
                     ))}
                 </div>
 
-                <div className="mt-12 text-center bg-primary/5 border border-primary/10 rounded-3xl p-8">
-                    <h2 className="text-2xl font-bold text-neutral-900 mb-2">¿No encontraste tu respuesta?</h2>
+                <div className="mt-16 text-center bg-white border border-neutral-200 rounded-2xl p-10">
+                    <h2 className="text-2xl text-neutral-900 mb-2">¿No encontraste tu respuesta?</h2>
                     <p className="text-neutral-600 mb-6">Escríbenos y te respondemos personalmente.</p>
                     <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                        <a href={waLink("Hola Granja Saosini, tengo una consulta.")} target="_blank" rel="noopener noreferrer" className="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-xl">
+                        <a href={waLink("Hola Granja Saosini, tengo una consulta.")} target="_blank" rel="noopener noreferrer" className="btn-primary">
                             Escribir por WhatsApp
                         </a>
-                        <Link href="/contacto" className="inline-flex items-center justify-center gap-2 border border-neutral-300 hover:bg-white font-semibold px-6 py-3 rounded-xl text-neutral-800">
+                        <Link href="/contacto" className="btn-outline text-primary border-primary/30 hover:border-primary">
                             <MapPin className="w-4 h-4" /> Ver sedes
                         </Link>
                     </div>

@@ -63,7 +63,8 @@ export default function SalesCatalog({
             <section className="max-w-6xl mx-auto px-4 pt-8">
                 <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-5">
                     <div>
-                        <h2 className="text-2xl font-display font-bold text-neutral-900">Machos Elite</h2>
+                        <p className="eyebrow">Selección individual</p>
+                        <h2 className="mt-3 text-3xl md:text-4xl text-neutral-900">Machos Elite</h2>
                         <p className="text-neutral-500 text-sm">
                             Machos listos para empadre, seleccionados uno por uno. Toca una tarjeta para agregarlo a tu pedido.
                         </p>
@@ -106,7 +107,8 @@ export default function SalesCatalog({
             {/* ===== Lotes comerciales ===== */}
             {lots.length > 0 && (
                 <section className="max-w-6xl mx-auto px-4 pt-12">
-                    <h2 className="text-2xl font-display font-bold text-neutral-900">Lotes Comerciales</h2>
+                    <p className="eyebrow">Precio por unidad</p>
+                    <h2 className="mt-3 text-3xl md:text-4xl text-neutral-900">Lotes Comerciales</h2>
                     <p className="text-neutral-500 text-sm mb-5">
                         Precio por unidad. Mira el video del corral de esta semana y elige cuántos quieres.
                     </p>
@@ -189,7 +191,7 @@ export default function SalesCatalog({
                         </div>
                         <button
                             onClick={() => setCheckoutOpen(true)}
-                            className="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-xl flex items-center gap-2"
+                            className="bg-primary hover:bg-primary-light text-white font-semibold px-6 py-3 rounded-md flex items-center gap-2"
                         >
                             <ShoppingBag className="w-5 h-5" />
                             Ver mi pedido
@@ -220,7 +222,7 @@ function EliteCard({ token, elite, selected, onToggle }: { token: string; elite:
     const shareHref = `/v/${token}/m/${elite.id}`;
 
     return (
-        <div className={`bg-white rounded-2xl overflow-hidden border transition-all ${selected ? "border-green-600 ring-2 ring-green-600" : "border-neutral-100 hover:shadow-md"}`}>
+        <div className={`bg-white rounded-2xl overflow-hidden border transition-all ${selected ? "border-primary ring-2 ring-primary" : "border-neutral-100 hover:shadow-md"}`}>
             <button type="button" onClick={selectable ? onToggle : undefined} disabled={!selectable} aria-pressed={selected} aria-label={`Macho elite jaula ${elite.code}`} className="relative block w-full aspect-square bg-neutral-100 text-left">
                 {elite.images[0] && (
                     <Image
@@ -239,7 +241,7 @@ function EliteCard({ token, elite, selected, onToggle }: { token: string; elite:
                     </span>
                 )}
                 {selected && (
-                    <span className="absolute top-2 right-2 bg-green-600 text-white rounded-full p-1.5 shadow">
+                    <span className="absolute top-2 right-2 bg-primary text-white rounded-full p-1.5 shadow">
                         <Check className="w-4 h-4" />
                     </span>
                 )}
@@ -258,7 +260,7 @@ function EliteCard({ token, elite, selected, onToggle }: { token: string; elite:
                 </div>
                 <div className="flex gap-2">
                     {selectable && (
-                        <button type="button" onClick={onToggle} className={`flex-1 text-center text-sm font-semibold rounded-lg py-1.5 ${selected ? "bg-green-600 text-white" : "bg-primary/10 text-primary"}`}>
+                        <button type="button" onClick={onToggle} className={`flex-1 text-center text-sm font-semibold rounded-lg py-1.5 ${selected ? "bg-primary text-white" : "bg-primary/10 text-primary hover:bg-primary hover:text-white"}`}>
                             {selected ? "En tu pedido" : "Lo quiero"}
                         </button>
                     )}

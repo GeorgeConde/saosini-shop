@@ -1,4 +1,5 @@
-import { Truck, Clock, MapPin, AlertCircle, CheckCircle } from "lucide-react";
+import { Truck, MapPin, AlertCircle, CheckCircle } from "lucide-react";
+import PageHeader from "@/components/layout/PageHeader";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -9,16 +10,13 @@ export const metadata = pageMetadata({
 
 export default function EnviosPage() {
     return (
-        <div className="bg-neutral-50 min-h-screen py-16">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-16">
-                    <h1 className="text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-4">
-                        Políticas de Envío
-                    </h1>
-                    <p className="text-xl text-neutral-500 max-w-2xl mx-auto">
-                        Entregamos a nivel nacional con el cuidado que tus animales y productos merecen.
-                    </p>
-                </div>
+        <div className="bg-ivory min-h-screen">
+            <PageHeader
+                eyebrow="Envíos"
+                title="Políticas de envío"
+                text="Entregamos al sur del Perú y Lima con el cuidado que tus animales merecen."
+            />
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 
                 <div className="space-y-8">
                     {/* Cobertura */}

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Calculator, Lock } from "lucide-react";
+import PageHeader from "@/components/layout/PageHeader";
+import { ArrowRight, Lock } from "lucide-react";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { TOOLS } from "@/lib/tools/catalog";
 import JsonLd from "@/components/seo/JsonLd";
@@ -14,13 +15,11 @@ export default function ToolsHub() {
     return (
         <div className="bg-neutral-50 min-h-screen">
             <JsonLd data={breadcrumbJsonLd([{ name: "Inicio", path: "/" }, { name: "Herramientas", path: "/herramientas" }])} />
-            <section className="bg-primary-dark text-white">
-                <div className="max-w-5xl mx-auto px-4 py-14 md:py-20 text-center space-y-4">
-                    <Calculator className="w-12 h-12 text-secondary mx-auto" />
-                    <h1 className="text-4xl md:text-5xl font-display font-bold">Herramientas para tu granja</h1>
-                    <p className="text-lg text-white/80 max-w-2xl mx-auto">Calculadoras hechas con los parámetros reales de nuestra granja para que planifiques empadres, producción, alimento y costos.</p>
-                </div>
-            </section>
+            <PageHeader
+                eyebrow="Herramientas"
+                title="Calculadoras para tu granja"
+                text="Hechas con los parámetros reales de nuestra granja para que planifiques empadres, producción, alimento y costos."
+            />
             <div className="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-6">
                 {TOOLS.map((t) => (
                     <Link key={t.slug} href={`/herramientas/${t.slug}`} className="group bg-white rounded-3xl p-7 border border-neutral-100 hover:border-primary hover:shadow-md transition-all flex flex-col">

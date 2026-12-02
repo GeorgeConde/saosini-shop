@@ -1,6 +1,7 @@
 import Image from "next/image";
+import PageHeader from "@/components/layout/PageHeader";
 import Link from "next/link";
-import { ArrowRight, Clock, GraduationCap, MessageCircle, PlayCircle } from "lucide-react";
+import { ArrowRight, Clock, MessageCircle, PlayCircle } from "lucide-react";
 import { formatCourseDuration, getPublishedCourses } from "@/lib/courses";
 import { formatSoles } from "@/lib/offerings";
 import { breadcrumbJsonLd, courseJsonLd, pageMetadata } from "@/lib/seo";
@@ -32,15 +33,11 @@ export default async function CoursesPage() {
                     ),
                 ]}
             />
-            <section className="bg-primary-dark text-white">
-                <div className="max-w-5xl mx-auto px-4 py-14 md:py-20 text-center space-y-4">
-                    <GraduationCap className="w-12 h-12 text-secondary mx-auto" />
-                    <h1 className="text-4xl md:text-5xl font-display font-bold">Cursos de crianza de cuyes</h1>
-                    <p className="text-lg text-white/80 max-w-2xl mx-auto">
-                        Aprende lo que aplicamos cada día en nuestra granja a 4,100 m: genética, alimentación, sanidad y manejo, con videos paso a paso.
-                    </p>
-                </div>
-            </section>
+            <PageHeader
+                eyebrow="Cursos Saosini"
+                title="Cursos de crianza de cuyes"
+                text="Aprende lo que aplicamos cada día en nuestra granja a 4,100 m: genética, alimentación, sanidad y manejo, con videos paso a paso."
+            />
 
             <div className="max-w-5xl mx-auto px-4 py-12">
                 {courses.length === 0 ? (

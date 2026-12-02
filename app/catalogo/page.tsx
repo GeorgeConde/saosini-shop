@@ -1,4 +1,5 @@
 import Image from "next/image";
+import PageHeader from "@/components/layout/PageHeader";
 import { MessageCircle, Scale, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { getReferencePrices, getSalesCatalog } from "@/lib/sales";
 import { WHATSAPP_NUMBER } from "@/lib/site";
@@ -48,32 +49,23 @@ export default async function CatalogGuidePage() {
     ];
 
     return (
-        <div className="bg-neutral-50">
-            <section className="relative bg-primary-dark text-white overflow-hidden">
-                <Image
-                    src="/images/home/granja-cuyes-reproductores-cusco.webp"
-                    alt="Granja de cuyes reproductores Saosini"
-                    fill
-                    priority
-                    className="object-cover opacity-30"
-                    sizes="100vw"
-                />
-                <div className="relative max-w-5xl mx-auto px-4 py-16 md:py-24 text-center space-y-5">
-                    <h1 className="text-4xl md:text-5xl font-display font-bold">Cuyes Reproductores Saosini</h1>
-                    <p className="text-lg text-white/85 max-w-2xl mx-auto">
-                        Genética seleccionada para productividad. Te enviamos el catálogo actualizado, con fotos, pesos y precios de cada ejemplar, por WhatsApp.
-                    </p>
-                    <a
-                        href={waLink("Hola Granja Saosini, quisiera recibir el catálogo de reproductores.")}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-4 rounded-xl shadow-xl transition-colors"
-                    >
-                        <MessageCircle className="w-5 h-5" />
-                        Pide el catálogo por WhatsApp
-                    </a>
-                </div>
-            </section>
+        <div className="bg-ivory">
+            <PageHeader
+                eyebrow="Reproductores Saosini"
+                title="Cuyes reproductores de genética seleccionada"
+                text="Machos elite y lotes de hembras criados a 4,100 m. Te enviamos el catálogo actualizado, con fotos, pesos y precios de cada ejemplar, por WhatsApp."
+                image="/images/home/granja-cuyes-reproductores-cusco.webp"
+            >
+                <a
+                    href={waLink("Hola Granja Saosini, quisiera recibir el catálogo de reproductores.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary text-primary-dark hover:text-white px-7 py-3.5"
+                >
+                    <MessageCircle className="w-5 h-5" />
+                    Pide el catálogo por WhatsApp
+                </a>
+            </PageHeader>
 
             <section className="max-w-6xl mx-auto px-4 py-14 grid grid-cols-1 md:grid-cols-2 gap-6">
                 {lines.map((line) => (

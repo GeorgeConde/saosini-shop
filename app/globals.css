@@ -1,55 +1,64 @@
 @import "tailwindcss";
 
+/*
+ * Saosini "premium agro" design system (2026-12-02).
+ * Deep forest green + antique gold on warm ivory, a serif display face for
+ * headings and a clean sans for text. Every page reads these tokens, so a
+ * colour or radius change here restyles the whole site. tailwind.config.ts is
+ * NOT loaded by Tailwind 4 (no @config): edit the tokens here.
+ */
 :root {
-  --background: #F2F2F2;
-  --foreground: #1c1917;
-  --radius: 0.75rem;
-
-  /* Tailwind 4 uses CSS variables for theme configuration */
-  --color-primary: #02733E;
-  --color-primary-light: #038C4D;
-  --color-primary-dark: #025939;
-
-  --color-secondary: #A67D03;
-  --color-secondary-light: #F2E1AC;
-  --color-secondary-dark: #806000;
-
-  --color-accent: #02733E;
-  --color-accent-light: #038C4D;
-  --color-accent-dark: #025939;
-
-  --font-sans: var(--font-outfit), ui-sans-serif, system-ui;
-  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1c1917;
-    --foreground: #fafaf9;
-  }
+  --background: #F7F5EF;
+  --foreground: #1F1D18;
+  --radius: 0.5rem;
 }
 
 @theme {
-  --color-primary: var(--color-primary);
-  --color-primary-light: var(--color-primary-light);
-  --color-primary-dark: var(--color-primary-dark);
+  --color-primary: #17402F;
+  --color-primary-light: #245A43;
+  --color-primary-dark: #0E2A1F;
 
-  --color-secondary: var(--color-secondary);
-  --color-secondary-light: var(--color-secondary-light);
-  --color-secondary-dark: var(--color-secondary-dark);
+  --color-secondary: #B08D57;
+  --color-secondary-light: #EADFC8;
+  --color-secondary-dark: #8A6A3B;
 
-  --color-accent: var(--color-accent);
-  --color-accent-light: var(--color-accent-light);
-  --color-accent-dark: var(--color-accent-dark);
+  --color-accent: #17402F;
+  --color-accent-light: #245A43;
+  --color-accent-dark: #0E2A1F;
 
-  --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
+  --color-ivory: #F7F5EF;
+  --color-cream: #EFEBE0;
+
+  /* Warm stone greys instead of the cold default neutral. */
+  --color-neutral-50: #F7F5EF;
+  --color-neutral-100: #EEEBE3;
+  --color-neutral-200: #E0DBD0;
+  --color-neutral-300: #C7C0B2;
+  --color-neutral-400: #9C9486;
+  --color-neutral-500: #756E62;
+  --color-neutral-600: #59534A;
+  --color-neutral-700: #403B34;
+  --color-neutral-800: #2A2722;
+  --color-neutral-900: #1F1D18;
+  --color-neutral-950: #12110E;
+
+  /* Tighter corners read more premium than the old pill-shaped cards. */
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1.125rem;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -60,8 +69,25 @@ body {
   h4,
   h5,
   h6 {
-    @apply font-display font-bold tracking-tight;
+    @apply font-display;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
+
+  ::selection {
+    background: #EADFC8;
+    color: #0E2A1F;
+  }
+}
+
+/* Small gold label above section titles: <p className="eyebrow">…</p> */
+.eyebrow {
+  @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-secondary-dark;
+}
+
+.eyebrow::before {
+  content: "";
+  @apply block w-8 h-px bg-secondary;
 }
 
 .glass {
@@ -69,11 +95,15 @@ body {
 }
 
 .btn-primary {
-  @apply bg-primary text-white px-6 py-2.5 rounded-lg font-medium transition-all hover:bg-primary-light active:scale-95 shadow-lg shadow-primary/20;
+  @apply inline-flex items-center justify-center gap-2 bg-primary text-white px-6 py-3 rounded-md font-semibold tracking-wide transition-colors hover:bg-primary-light;
 }
 
 .btn-secondary {
-  @apply bg-secondary text-white px-6 py-2.5 rounded-lg font-medium transition-all hover:bg-secondary-light active:scale-95 shadow-lg shadow-secondary/20;
+  @apply inline-flex items-center justify-center gap-2 bg-secondary text-white px-6 py-3 rounded-md font-semibold tracking-wide transition-colors hover:bg-secondary-dark;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 border border-current px-6 py-3 rounded-md font-semibold tracking-wide transition-colors;
 }
 
 /* Custom Scrollbar */
@@ -100,7 +130,7 @@ body {
 
 .blog-content ul li::marker {
   content: '▸ ';
-  color: #10b981;
+  color: #245A43;
   font-size: 1.25rem;
 }
 
@@ -120,7 +150,7 @@ body {
   position: absolute;
   left: 0;
   top: 0;
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, #245A43, #17402F);
   color: white;
   width: 2rem;
   height: 2rem;
@@ -130,12 +160,12 @@ body {
   justify-content: center;
   font-weight: bold;
   font-size: 1rem;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+  box-shadow: 0 2px 8px rgba(23, 64, 47, 0.2);
 }
 
 .blog-content p:has(strong:only-child) {
-  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
-  border-left: 4px solid #10b981;
+  background: linear-gradient(135deg, #F3EFE4, #EADFC8);
+  border-left: 4px solid #245A43;
   padding: 1.5rem;
   border-radius: 0.75rem;
   margin: 2rem 0;
@@ -226,20 +256,20 @@ body {
 .blog-content .md-content h2 {
   font-family: var(--font-display);
   font-size: 1.875rem; line-height: 1.25; font-weight: 700; color: #171717;
-  margin-top: 3rem; padding-bottom: 0.75rem; border-bottom: 2px solid rgba(2, 115, 62, 0.2);
+  margin-top: 3rem; padding-bottom: 0.75rem; border-bottom: 2px solid rgba(23, 64, 47, 0.2);
 }
 .blog-content .md-content h3 {
   font-family: var(--font-display);
   font-size: 1.375rem; font-weight: 700; color: #171717;
-  margin-top: 2rem; padding-left: 0.875rem; border-left: 4px solid #02733E;
+  margin-top: 2rem; padding-left: 0.875rem; border-left: 4px solid #17402F;
 }
 .blog-content .md-content p:not(.x) { background: none; border: 0; padding: 0; box-shadow: none; margin-top: 1rem; }
 .blog-content .md-content strong { color: #0a0a0a; font-weight: 700; }
-.blog-content .md-content a { color: #02733E; font-weight: 600; border-bottom: 2px solid rgba(2, 115, 62, 0.3); }
-.blog-content .md-content a:hover { border-bottom-color: #02733E; }
+.blog-content .md-content a { color: #17402F; font-weight: 600; border-bottom: 2px solid rgba(23, 64, 47, 0.3); }
+.blog-content .md-content a:hover { border-bottom-color: #17402F; }
 .blog-content .md-content ul, .blog-content .md-content ol { padding-left: 0.5rem; }
 .blog-content .md-content li + li { margin-top: 0.5rem; }
-.blog-content .md-content blockquote { border-left: 4px solid #02733E; background: #f0fdf4; padding: 1rem 1.5rem; border-radius: 0 0.75rem 0.75rem 0; }
+.blog-content .md-content blockquote { border-left: 4px solid #17402F; background: #F3EFE4; padding: 1rem 1.5rem; border-radius: 0 0.75rem 0.75rem 0; }
 .blog-content .md-content table { width: 100%; border-collapse: collapse; font-size: 1rem; margin-top: 1.5rem; }
 .blog-content .md-content th { background: #f5f5f5; text-align: left; font-weight: 700; }
 .blog-content .md-content th, .blog-content .md-content td { padding: 0.75rem 1rem; border: 1px solid #e5e5e5; }

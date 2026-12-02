@@ -1,4 +1,5 @@
 import { Shield, FileText, AlertCircle } from "lucide-react";
+import PageHeader from "@/components/layout/PageHeader";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -9,16 +10,9 @@ export const metadata = pageMetadata({
 
 export default function TerminosPage() {
     return (
-        <div className="bg-neutral-50 min-h-screen py-16">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-16">
-                    <h1 className="text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-4">
-                        Términos y Condiciones
-                    </h1>
-                    <p className="text-xl text-neutral-500 max-w-2xl mx-auto">
-                        Última actualización: Febrero 2026
-                    </p>
-                </div>
+        <div className="bg-ivory min-h-screen">
+            <PageHeader eyebrow="Legal" title="Términos y condiciones" text="Última actualización: febrero 2026" />
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 
                 <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-neutral-100 space-y-10">
                     <section>

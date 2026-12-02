@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
-import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-const outfit = Outfit({
+// Serif display face for headings, clean sans for body text.
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-serif",
+  display: "swap",
+  axes: ["opsz"],
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-body",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -44,7 +48,6 @@ export const metadata: Metadata = {
 
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
-import SocialSidebar from "@/components/layout/SocialSidebar";
 import SiteChrome from "@/components/layout/SiteChrome";
 import { BRAND, SITE_URL } from '@/lib/site';
 import { DEFAULT_OG_IMAGE, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
@@ -57,7 +60,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className={`${outfit.variable} ${plusJakarta.variable} antialiased min-h-screen flex flex-col`}>
+      <body className={`${fraunces.variable} ${manrope.variable} antialiased min-h-screen flex flex-col`}>
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <AuthProvider>
           <SiteChrome>
@@ -69,7 +72,6 @@ export default function RootLayout({
           <SiteChrome>
             <Footer />
             <WhatsAppButton />
-            <SocialSidebar />
           </SiteChrome>
         </AuthProvider>
       </body>

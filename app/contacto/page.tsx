@@ -1,4 +1,5 @@
 import { MapPin, MessageCircle, Mountain, Phone, Truck } from "lucide-react";
+import PageHeader from "@/components/layout/PageHeader";
 import { pageMetadata } from "@/lib/seo";
 import { CONTACT, LOCATIONS, waLink } from "@/lib/site";
 import { SOCIAL_LINKS } from "@/components/layout/SocialIcons";
@@ -14,14 +15,13 @@ export default function ContactPage() {
     const [main] = LOCATIONS;
 
     return (
-        <div className="bg-neutral-50 min-h-screen py-16">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-14">
-                    <h1 className="text-4xl md:text-5xl font-display font-bold text-neutral-900 mb-4">Contacto y sedes</h1>
-                    <p className="text-xl text-neutral-600 max-w-2xl mx-auto">
-                        Compra de reproductores, visitas a la granja y asesoría técnica. Te respondemos por WhatsApp.
-                    </p>
-                </div>
+        <div className="bg-ivory min-h-screen">
+            <PageHeader
+                eyebrow="Contacto"
+                title="Contacto y sedes"
+                text="Compra de reproductores, visitas a la granja y asesoría técnica. Te respondemos por WhatsApp."
+            />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 
                 {/* Quick contact */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-14">
