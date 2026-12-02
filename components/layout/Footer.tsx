@@ -9,7 +9,7 @@ export default function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="bg-primary-dark text-white/70 pt-20 pb-10 border-t-4 border-secondary/60">
+        <footer className="bg-primary-dark text-white/65 pt-16 pb-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
                     {/* Brand */}
@@ -17,7 +17,7 @@ export default function Footer() {
                         <Link href="/" aria-label={BRAND.name} className="inline-block">
                             <Image src={BRAND.logo} alt={BRAND.name} width={150} height={42} />
                         </Link>
-                        <p className="font-display text-xl leading-snug text-white">{BRAND.tagline}</p>
+                        <p className="font-display text-lg font-semibold leading-snug text-white">{BRAND.tagline}</p>
                         <p className="text-sm leading-relaxed">Reproductores seleccionados uno por uno para productores de todo el Perú.</p>
                         <div className="flex gap-3">
                             {SOCIAL_LINKS.map(({ name, href, label, Icon }) => (
@@ -44,7 +44,6 @@ export default function Footer() {
                             <li><Link href="/blog" className="hover:text-white transition-colors">Guía del productor</Link></li>
                             <li><Link href="/videos" className="hover:text-white transition-colors">Videos de crianza</Link></li>
                             <li><Link href="/cursos" className="hover:text-white transition-colors">Cursos</Link></li>
-                            <li><Link href="/herramientas" className="hover:text-white transition-colors">Calculadoras</Link></li>
                             <li><Link href="/nosotros" className="hover:text-white transition-colors">Nuestra historia</Link></li>
                             <li><Link href="/contacto" className="hover:text-white transition-colors">Sedes y contacto</Link></li>
                         </ul>

@@ -46,7 +46,7 @@ export default {
             },
             fontFamily: {
                 sans: ["var(--font-body)", "ui-sans-serif", "system-ui"],
-                display: ["var(--font-serif)", "ui-sans-serif", "system-ui"],
+                display: ["var(--font-heading)", "ui-sans-serif", "system-ui"],
             },
         },
     },

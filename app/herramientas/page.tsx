@@ -1,36 +1,30 @@
-import Link from "next/link";
+import { Wrench } from "lucide-react";
 import PageHeader from "@/components/layout/PageHeader";
-import { ArrowRight, Lock } from "lucide-react";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import { TOOLS } from "@/lib/tools/catalog";
-import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
     title: "Herramientas para criadores de cuyes",
-    description: "Calculadoras gratuitas para tu granja de cuyes: calendario reproductivo (fecha de parto), producción anual y consumo de alimento. Y la calculadora profesional de costos.",
+    description: "Pronto: herramientas de Granja Saosini para planificar tu granja de cuyes.",
     path: "/herramientas",
 });
 
+/**
+ * Intentionally empty for now (owner's request, 2026-12-02): the tools hub
+ * will be rebuilt later. The individual tool pages under /herramientas/* are
+ * still served but no longer linked from here.
+ */
 export default function ToolsHub() {
     return (
-        <div className="bg-neutral-50 min-h-screen">
-            <JsonLd data={breadcrumbJsonLd([{ name: "Inicio", path: "/" }, { name: "Herramientas", path: "/herramientas" }])} />
-            <PageHeader
-                eyebrow="Herramientas"
-                title="Calculadoras para tu granja"
-                text="Hechas con los parámetros reales de nuestra granja para que planifiques empadres, producción, alimento y costos."
-            />
-            <div className="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-6">
-                {TOOLS.map((t) => (
-                    <Link key={t.slug} href={`/herramientas/${t.slug}`} className="group bg-white rounded-3xl p-7 border border-neutral-100 hover:border-primary hover:shadow-md transition-all flex flex-col">
-                        <span className={`self-start text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${t.premium ? "bg-secondary/15 text-secondary-dark" : "bg-primary/10 text-primary"}`}>
-                            {t.premium ? <span className="inline-flex items-center gap-1"><Lock className="w-3 h-3" /> Premium</span> : "Gratis"}
-                        </span>
-                        <h2 className="text-xl font-display font-bold text-neutral-900 mt-3">{t.title}</h2>
-                        <p className="text-neutral-600 mt-2 flex-1">{t.short}</p>
-                        <span className="inline-flex items-center gap-1 font-semibold text-primary mt-4 group-hover:gap-2 transition-all">Abrir herramienta <ArrowRight className="w-4 h-4" /></span>
-                    </Link>
-                ))}
+        <div className="bg-ivory min-h-screen">
+            <PageHeader eyebrow="Herramientas" title="Herramientas para tu granja" text="Estamos preparando esta sección." />
+            <div className="max-w-3xl mx-auto px-4 py-20">
+                <div className="rounded-3xl border border-dashed border-neutral-300 bg-white p-12 text-center">
+                    <span className="mx-auto w-14 h-14 rounded-2xl bg-secondary-light text-secondary-dark flex items-center justify-center">
+                        <Wrench className="w-7 h-7" />
+                    </span>
+                    <h2 className="mt-5 text-2xl text-neutral-900">Próximamente</h2>
+                    <p className="mt-2 text-neutral-600">Muy pronto encontrarás aquí nuevas herramientas para planificar tu granja.</p>
+                </div>
             </div>
         </div>
     );

@@ -1,15 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowRight, BellRing, Mountain, MessageCircle, PlayCircle, Scale, Youtube } from "lucide-react";
 import { getPublishedPosts } from "@/lib/actions/blog";
-import BlogCard from "@/components/blog/BlogCard";
-import DynamicGallery from "@/components/home/DynamicGallery";
 import Hero from "@/components/home/Hero";
+import LeadForm from "@/components/leads/LeadForm";
+import LiteYouTube from "@/components/video/LiteYouTube";
+import { getSalesCatalog, type EliteMale } from "@/lib/sales";
 import { waLink } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
-import { VIDEOS, formatViews } from "@/lib/videos";
-import { WHY_US } from "@/lib/sales-trust";
-import LiteYouTube from "@/components/video/LiteYouTube";
+import { VIDEOS } from "@/lib/videos";
 
 export const metadata = pageMetadata({
   title: "Granja Saosini | Cuyes reproductores de genética en Cusco",
@@ -18,176 +17,157 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-const LINES = [
-  {
-    name: "Machos Elite",
-    tagline: "Para mejorar la genética de tu plantel",
-    image: "/images/home/granja-cuyes-reproductores-cusco.webp",
-    alt: "Machos elite reproductores de la Granja Saosini",
-    points: ["De 1,200 a 1,500 g, listos para empadre", "El mejor de su camada, elegido uno por uno", "Foto real, peso y código de jaula de cada macho"],
-  },
-  {
-    name: "Lotes Comerciales",
-    tagline: "Para iniciar o renovar tu granja",
-    image: "/images/home/crianza-tecnica-cuyes-jaulas.webp",
-    alt: "Lotes comerciales de hembras y machos jóvenes",
-    points: ["Hembras de 400 a 500 g y machos jóvenes", "Precio por unidad", "Video del corral de cada semana para elegir"],
-  },
-];
+// Elite availability changes from the farm app: refresh every few minutes.
+export const revalidate = 300;
 
-function SectionHeader({ eyebrow, title, text, align = "left" }: { eyebrow: string; title: string; text?: string; align?: "left" | "center" }) {
+async function loadElites(): Promise<EliteMale[]> {
+  try {
+    const { elites } = await getSalesCatalog();
+    return elites.filter((e) => !e.sold && e.images.length > 0);
+  } catch {
+    return [];
+  }
+}
+
+function SectionHead({ title, href, linkLabel }: { title: string; href: string; linkLabel: string }) {
   return (
-    <div className={align === "center" ? "text-center max-w-2xl mx-auto" : "max-w-2xl"}>
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-4 text-3xl md:text-[2.75rem] leading-tight text-neutral-900">{title}</h2>
-      {text && <p className="mt-4 text-lg text-neutral-600 leading-relaxed">{text}</p>}
+    <div className="flex items-end justify-between gap-4 mb-7">
+      <h2 className="text-2xl md:text-3xl text-neutral-900">{title}</h2>
+      <Link href={href} className="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-secondary-dark hover:text-primary transition-colors">
+        {linkLabel} <ArrowRight className="w-4 h-4" />
+      </Link>
     </div>
   );
 }
 
 export default async function Home() {
-  const { posts: latestPosts = [] } = await getPublishedPosts(3);
-  const topVideos = [...VIDEOS].sort((a, b) => b.viewsSnapshot - a.viewsSnapshot).slice(0, 3);
+  const [elites, postsRes] = await Promise.all([loadElites(), getPublishedPosts(100)]);
+  const postCount = postsRes.posts?.length ?? 0;
+  const availableElites = elites.filter((e) => !e.reserved);
+
+  const categories = [
+    { title: "Machos Elite", meta: availableElites.length ? `${availableElites.length} disponibles` : "Selección individual", image: "/images/fresh/macho-elite.webp", href: "/catalogo" },
+    { title: "Hembras reproductoras", meta: "400 a 500 g", image: "/images/fresh/crias-hembras.webp", href: "/catalogo" },
+    { title: "Lotes comerciales", meta: "Precio por unidad", image: "/images/fresh/dos-cuyes.webp", href: "/catalogo" },
+    { title: "Pesados uno por uno", meta: "Así seleccionamos", image: "/images/fresh/cuy-balanza.webp", href: "/blog/seleccion-y-empadre-como-mejorar-la-genetica-de-tu-granja" },
+    { title: "Guía del productor", meta: postCount ? `${postCount} artículos` : "Artículos técnicos", image: "/images/fresh/cuy-galpon.webp", href: "/blog" },
+    { title: "Videos de crianza", meta: `${VIDEOS.length} videos`, image: "/images/fresh/cuy-crema.webp", href: "/videos" },
+  ];
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col bg-ivory">
       <Hero />
 
-      {/* Genetic lines */}
-      <section className="py-20 md:py-28 bg-ivory">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
-            <SectionHeader eyebrow="Nuestra genética" title="Dos líneas de reproductores" text="Cada animal que vendemos nació y creció en nuestros galpones de Layo." />
-            <Link href="/catalogo" className="inline-flex items-center gap-2 font-semibold text-primary hover:text-secondary-dark transition-colors">
-              Ver el catálogo <ArrowRight className="w-4 h-4" />
+      {/* Explore */}
+      <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-16 md:pt-20">
+        <SectionHead title="Explora Saosini" href="/catalogo" linkLabel="Ver reproductores" />
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          {categories.map((c) => (
+            <Link key={c.title} href={c.href} className="group bg-white rounded-2xl border border-neutral-200 p-3 hover:border-secondary hover:shadow-lg hover:shadow-primary/5 transition-all">
+              <div className="relative aspect-square rounded-xl overflow-hidden bg-neutral-100">
+                <Image src={c.image} alt={c.title} fill sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 16vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+              </div>
+              <div className="px-1 pt-3 pb-1 flex items-end justify-between gap-2">
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-neutral-900 leading-snug">{c.title}</span>
+                  <span className="block text-xs text-neutral-500 mt-0.5">{c.meta}</span>
+                </span>
+                <ArrowRight className="w-4 h-4 shrink-0 text-neutral-400 group-hover:text-secondary-dark transition-colors" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* From our farm */}
+      <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-16 md:pt-20">
+        <div className="rounded-3xl bg-primary-dark text-white p-6 sm:p-10 lg:p-12 grid lg:grid-cols-[1.1fr_0.8fr_1.3fr] gap-8 lg:gap-10 items-center">
+          <div>
+            <p className="eyebrow text-secondary">De nuestra granja</p>
+            <h2 className="mt-4 text-3xl md:text-4xl leading-tight text-white">De nuestros galpones a tu granja</h2>
+            <p className="mt-4 text-white/65 leading-relaxed">
+              Criamos, pesamos y seleccionamos cada reproductor en Layo, Canas. Sin intermediarios: lo que ves es lo que criamos.
+            </p>
+            <Link href="/nosotros" className="mt-7 btn-secondary">
+              Conoce la granja <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-          <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-            {LINES.map((line) => (
-              <article key={line.name} className="group bg-white border border-neutral-200 rounded-2xl overflow-hidden">
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image src={line.image} alt={line.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+          <dl className="rounded-2xl border border-white/10 bg-deep p-6 space-y-6">
+            {[
+              { Icon: Mountain, value: "4,100 m", label: "Granja en Layo, Cusco" },
+              { Icon: Scale, value: "1,200–1,500 g", label: "Peso de machos elite" },
+              { Icon: Youtube, value: "+640 mil", label: "Vistas en YouTube" },
+            ].map(({ Icon, value, label }) => (
+              <div key={label} className="flex items-center gap-4">
+                <span className="shrink-0 w-11 h-11 rounded-full border border-secondary/40 text-secondary flex items-center justify-center">
+                  <Icon className="w-5 h-5" />
+                </span>
+                <span>
+                  <dt className="sr-only">{label}</dt>
+                  <dd className="text-xl font-display font-semibold text-white">{value}</dd>
+                  <dd className="text-xs text-white/55">{label}</dd>
+                </span>
+              </div>
+            ))}
+          </dl>
+          <div>
+            <LiteYouTube id="ZCbpl2IVBqM" title="Recorrido por la Granja Saosini" />
+            <p className="mt-3 flex items-center gap-2 text-sm text-white/60">
+              <PlayCircle className="w-4 h-4 text-secondary" /> Recorrido por nuestra granja
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Real animals */}
+      {elites.length > 0 && (
+        <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-16 md:pt-20">
+          <SectionHead title="Machos elite de esta selección" href="/catalogo" linkLabel="Ver catálogo" />
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {elites.slice(0, 6).map((e) => (
+              <article key={e.id} className="bg-white rounded-2xl border border-neutral-200 p-3 flex flex-col">
+                <div className="relative aspect-square rounded-xl overflow-hidden bg-neutral-100">
+                  <Image src={e.images[0]} alt={`Macho elite jaula ${e.code}`} fill sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 16vw" className="object-cover" />
+                  <span className={`absolute top-2 left-2 text-[11px] font-semibold px-2 py-0.5 rounded-md ${e.reserved ? "bg-amber-400 text-amber-950" : "bg-secondary text-primary-dark"}`}>
+                    {e.reserved ? "Reservado" : "Elite"}
+                  </span>
                 </div>
-                <div className="p-7 md:p-9">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary-dark">{line.tagline}</p>
-                  <h3 className="mt-2 text-3xl text-neutral-900">{line.name}</h3>
-                  <ul className="mt-6 space-y-3">
-                    {line.points.map((p) => (
-                      <li key={p} className="flex items-start gap-3 text-neutral-700">
-                        <Check className="w-5 h-5 mt-0.5 shrink-0 text-secondary" />
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href="/catalogo" className="mt-8 btn-primary">
-                    Ver disponibilidad <ArrowRight className="w-4 h-4" />
-                  </Link>
+                <div className="px-1 pt-3 flex-1">
+                  <h3 className="font-sans text-sm font-semibold text-neutral-900 tracking-normal">Jaula {e.code}</h3>
+                  <p className="text-xs text-neutral-500 mt-0.5">{e.weightGrams ? `${e.weightGrams.toLocaleString("es-PE")} g` : "Listo para empadre"}</p>
+                </div>
+                <div className="px-1 pt-3 flex items-center justify-between">
+                  <span className="text-xs font-medium text-neutral-500">Consultar precio</span>
+                  <a
+                    href={waLink(`Hola Granja Saosini, me interesa el macho elite de la jaula ${e.code}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Consultar por la jaula ${e.code} en WhatsApp`}
+                    className="w-9 h-9 rounded-lg bg-primary-dark text-secondary flex items-center justify-center hover:bg-primary transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                  </a>
                 </div>
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Why Saosini */}
-      <section className="py-20 md:py-28 bg-white border-y border-neutral-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <div className="relative aspect-[4/5] rounded-2xl overflow-hidden order-last lg:order-first">
-            <Image src="/images/home/crianza-tecnica-cuyes-jaulas.webp" alt="Crianza técnica de cuyes en la Granja Saosini" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-primary-dark/90 to-transparent p-8 pt-24">
-              <p className="font-display text-2xl text-white leading-snug">“Si rinde a 4,100 metros, rinde en tu granja.”</p>
-            </div>
-          </div>
-          <div>
-            <SectionHeader
-              eyebrow="Por qué Saosini"
-              title="Selección rigurosa, no intermediarios"
-              text="Criamos, pesamos y elegimos cada reproductor nosotros mismos. Solo pasa al catálogo lo que nosotros usaríamos en nuestra propia granja."
-            />
-            <dl className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-8">
-              {WHY_US.map((item, i) => (
-                <div key={item.title} className="border-t border-neutral-200 pt-5">
-                  <dt className="flex items-baseline gap-3">
-                    <span className="font-display text-sm text-secondary-dark">0{i + 1}</span>
-                    <span className="font-semibold text-neutral-900">{item.title}</span>
-                  </dt>
-                  <dd className="mt-2 text-sm text-neutral-600 leading-relaxed">{item.text}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-10 flex flex-col sm:flex-row gap-3">
-              <Link href="/nosotros" className="btn-primary">Nuestra historia</Link>
-              <Link href="/contacto" className="btn-outline text-primary border-primary/30 hover:border-primary">
-                Agendar una visita
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <DynamicGallery />
-
-      {/* Videos */}
-      <section className="py-20 md:py-28 bg-ivory">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
-            <SectionHeader eyebrow="Canal de YouTube" title="Aprende con nuestros videos" text="Más de 640 mil reproducciones enseñando crianza de cuyes en altura." />
-            <Link href="/videos" className="inline-flex items-center gap-2 font-semibold text-primary hover:text-secondary-dark transition-colors">
-              Ver todos los videos <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {topVideos.map((v) => (
-              <div key={v.id}>
-                <LiteYouTube id={v.id} title={v.title} />
-                <h3 className="mt-4 text-lg leading-snug text-neutral-900">{v.title}</h3>
-                <p className="mt-1 text-sm text-neutral-500">{formatViews(v.viewsSnapshot)}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Guides */}
-      {latestPosts.length > 0 && (
-        <section className="py-20 md:py-28 bg-white border-t border-neutral-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
-              <SectionHeader eyebrow="Guía del productor" title="Conocimiento para tu granja" text="Artículos técnicos y prácticos sobre alimentación, reproducción y sanidad." />
-              <Link href="/blog" className="inline-flex items-center gap-2 font-semibold text-primary hover:text-secondary-dark transition-colors">
-                Ver todos los artículos <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {latestPosts.map((post: any) => (
-                <BlogCard key={post.id} post={post} />
-              ))}
-            </div>
-          </div>
         </section>
       )}
 
-      {/* Closing call to action */}
-      <section className="relative isolate overflow-hidden bg-primary-dark text-white py-20 md:py-24">
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-secondary/60 to-transparent" />
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <p className="eyebrow text-secondary justify-center">Te asesoramos</p>
-          <h2 className="mt-5 text-3xl md:text-5xl leading-tight text-white">¿Qué reproductores necesita tu granja?</h2>
-          <p className="mt-5 text-lg text-white/70">
-            Cuéntanos tu altura, tu número de madres y tu meta. Te recomendamos los ejemplares adecuados.
-          </p>
-          <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href={waLink("Hola Granja Saosini, quisiera asesoría sobre reproductores.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary text-primary-dark hover:text-white px-7 py-3.5"
-            >
-              <MessageCircle className="w-5 h-5" /> Escríbenos por WhatsApp
-            </a>
-            <Link href="/catalogo" className="btn-outline text-white/90 border-white/30 hover:border-white px-7 py-3.5">
-              Ver reproductores
-            </Link>
+      {/* Alerts */}
+      <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+        <div className="relative overflow-hidden rounded-3xl bg-primary-dark text-white p-6 sm:p-10 grid lg:grid-cols-[1fr_1.2fr] gap-8 items-center">
+          <div className="flex items-start gap-4">
+            <span className="shrink-0 w-14 h-14 rounded-2xl bg-secondary/15 text-secondary flex items-center justify-center">
+              <BellRing className="w-7 h-7" />
+            </span>
+            <div>
+              <h2 className="text-2xl md:text-3xl text-white">Te avisamos de los nuevos machos elite</h2>
+              <p className="mt-2 text-white/60">Déjanos tu WhatsApp y te escribimos cuando salga la próxima selección.</p>
+            </div>
+          </div>
+          <div className="[&_input]:bg-white/5 [&_input]:border-white/15 [&_input]:text-white [&_input]:placeholder:text-white/40 [&_button]:bg-secondary [&_button]:text-primary-dark [&_button:hover]:bg-accent-light">
+            <LeadForm source="home" defaultInterest="machos-elite" showInterest={false} />
           </div>
         </div>
       </section>

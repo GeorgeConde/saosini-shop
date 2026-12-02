@@ -74,7 +74,7 @@ export default async function PrivateSalesPage({ params }: { params: Promise<{ t
                             )}
                             <span className="bg-white/15 px-3 py-1 rounded-full">Actualizado al {updatedAt}</span>
                         </div>
-                        <a href="#catalogo" className="btn-secondary text-primary-dark hover:text-white px-8 py-3.5">
+                        <a href="#catalogo" className="btn-secondary px-8 py-3.5">
                             Ver reproductores disponibles
                         </a>
                         <div className="pt-4">

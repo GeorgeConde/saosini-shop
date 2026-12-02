@@ -1,54 +1,55 @@
 @import "tailwindcss";
 
 /*
- * Saosini "premium agro" design system (2026-12-02).
- * Deep forest green + antique gold on warm ivory, a serif display face for
- * headings and a clean sans for text. Every page reads these tokens, so a
- * colour or radius change here restyles the whole site. tailwind.config.ts is
- * NOT loaded by Tailwind 4 (no @config): edit the tokens here.
+ * Saosini "fresh agro" design system (2026-12-02, v3).
+ * Near-black forest green with a fresh lime accent on a light background,
+ * Poppins for headings and Inter for text, soft rounded cards. Every page
+ * reads these tokens. tailwind.config.ts is NOT loaded by Tailwind 4 (no
+ * @config): edit the tokens here.
+ *   primary   = forest greens (dark sections, text links)
+ *   secondary = lime accent (buttons, highlights, icons)
  */
 :root {
-  --background: #F7F5EF;
-  --foreground: #1F1D18;
-  --radius: 0.5rem;
+  --background: #F4F6F1;
+  --foreground: #13201A;
+  --radius: 0.75rem;
 }
 
 @theme {
-  --color-primary: #17402F;
-  --color-primary-light: #245A43;
-  --color-primary-dark: #0E2A1F;
+  --color-primary: #14472C;
+  --color-primary-light: #1C5C3A;
+  --color-primary-dark: #04170C;
 
-  --color-secondary: #B08D57;
-  --color-secondary-light: #EADFC8;
-  --color-secondary-dark: #8A6A3B;
+  --color-secondary: #8CC63F;
+  --color-secondary-light: #E6F4D3;
+  --color-secondary-dark: #5E9420;
 
-  --color-accent: #17402F;
-  --color-accent-light: #245A43;
-  --color-accent-dark: #0E2A1F;
+  --color-accent: #8CC63F;
+  --color-accent-light: #A6D65E;
+  --color-accent-dark: #5E9420;
 
-  --color-ivory: #F7F5EF;
-  --color-cream: #EFEBE0;
+  --color-ivory: #F4F6F1;
+  --color-cream: #E9EEE3;
+  --color-deep: #0B2416;
 
-  /* Warm stone greys instead of the cold default neutral. */
-  --color-neutral-50: #F7F5EF;
-  --color-neutral-100: #EEEBE3;
-  --color-neutral-200: #E0DBD0;
-  --color-neutral-300: #C7C0B2;
-  --color-neutral-400: #9C9486;
-  --color-neutral-500: #756E62;
-  --color-neutral-600: #59534A;
-  --color-neutral-700: #403B34;
-  --color-neutral-800: #2A2722;
-  --color-neutral-900: #1F1D18;
-  --color-neutral-950: #12110E;
+  --color-neutral-50: #F4F6F1;
+  --color-neutral-100: #EAEEE6;
+  --color-neutral-200: #DCE2D6;
+  --color-neutral-300: #BFC8BA;
+  --color-neutral-400: #8D978A;
+  --color-neutral-500: #667063;
+  --color-neutral-600: #4C554A;
+  --color-neutral-700: #353D34;
+  --color-neutral-800: #222922;
+  --color-neutral-900: #13201A;
+  --color-neutral-950: #0A120D;
 
-  /* Tighter corners read more premium than the old pill-shaped cards. */
-  --radius-xl: 0.625rem;
-  --radius-2xl: 0.875rem;
-  --radius-3xl: 1.125rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+  --radius-3xl: 1.5rem;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -71,23 +72,24 @@ body {
   h6 {
     @apply font-display;
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
   ::selection {
-    background: #EADFC8;
-    color: #0E2A1F;
+    background: #CBE7A4;
+    color: #0B1F14;
   }
 }
 
-/* Small gold label above section titles: <p className="eyebrow">…</p> */
+@layer components {
+/* Small accent label above section titles: <p className="eyebrow">…</p> */
 .eyebrow {
-  @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-secondary-dark;
+  @apply inline-flex items-center gap-2 text-sm font-semibold text-secondary-dark;
 }
 
 .eyebrow::before {
   content: "";
-  @apply block w-8 h-px bg-secondary;
+  @apply block w-2 h-2 rounded-full bg-secondary;
 }
 
 .glass {
@@ -95,15 +97,16 @@ body {
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 bg-primary text-white px-6 py-3 rounded-md font-semibold tracking-wide transition-colors hover:bg-primary-light;
+  @apply inline-flex items-center justify-center gap-2 bg-primary text-white px-6 py-3 rounded-lg font-semibold transition-colors hover:bg-primary-light;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 bg-secondary text-white px-6 py-3 rounded-md font-semibold tracking-wide transition-colors hover:bg-secondary-dark;
+  @apply inline-flex items-center justify-center gap-2 bg-secondary text-primary-dark px-6 py-3 rounded-lg font-semibold transition-colors hover:bg-accent-light;
 }
 
 .btn-outline {
-  @apply inline-flex items-center justify-center gap-2 border border-current px-6 py-3 rounded-md font-semibold tracking-wide transition-colors;
+  @apply inline-flex items-center justify-center gap-2 border border-current px-6 py-3 rounded-lg font-semibold transition-colors;
+}
 }
 
 /* Custom Scrollbar */

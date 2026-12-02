@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-// Serif display face for headings, clean sans for body text.
-const fraunces = Fraunces({
+// Poppins for headings, Inter for body text.
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-serif",
+  weight: ["500", "600", "700"],
+  variable: "--font-heading",
   display: "swap",
-  axes: ["opsz"],
 });
 
-const manrope = Manrope({
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
@@ -60,7 +60,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className={`${fraunces.variable} ${manrope.variable} antialiased min-h-screen flex flex-col`}>
+      <body className={`${poppins.variable} ${inter.variable} antialiased min-h-screen flex flex-col`}>
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <AuthProvider>
           <SiteChrome>

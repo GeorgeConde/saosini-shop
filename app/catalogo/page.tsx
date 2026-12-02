@@ -60,7 +60,7 @@ export default async function CatalogGuidePage() {
                     href={waLink("Hola Granja Saosini, quisiera recibir el catálogo de reproductores.")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-secondary text-primary-dark hover:text-white px-7 py-3.5"
+                    className="btn-secondary px-7 py-3.5"
                 >
                     <MessageCircle className="w-5 h-5" />
                     Pide el catálogo por WhatsApp

@@ -89,7 +89,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
                         <h2 className="mt-4 text-3xl md:text-4xl leading-tight text-white">¿Quieres mejorar la genética de tu galpón?</h2>
                         <p className="mt-4 text-white/70">Machos elite y lotes de hembras seleccionados uno por uno en nuestra granja de Layo.</p>
                     </div>
-                    <Link href="/catalogo" className="btn-secondary text-primary-dark hover:text-white shrink-0 px-7 py-3.5">
+                    <Link href="/catalogo" className="btn-secondary shrink-0 px-7 py-3.5">
                         Ver reproductores <ArrowRight className="w-4 h-4" />
                     </Link>
                 </section>

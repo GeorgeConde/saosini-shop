@@ -1,52 +1,90 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { TRUST_STATS } from "@/lib/sales-trust";
+import { ArrowRight, HeartPulse, MessageCircle, Scale, Truck } from "lucide-react";
 
-/** Home hero: one strong message instead of a rotating slider. */
+/**
+ * Home hero. The 3D "S" artwork is AI-generated decoration with no animals;
+ * every guinea pig on the site is a real photo from the farm.
+ */
+const FEATURES = [
+    { Icon: Scale, title: "Selección individual", text: "Pesados y elegidos uno por uno" },
+    { Icon: Truck, title: "Envíos seguros", text: "Sur del Perú y Lima" },
+    { Icon: HeartPulse, title: "Salud garantizada", text: "Control antes de cada viaje" },
+    { Icon: MessageCircle, title: "Asesoría", text: "Te acompañamos por WhatsApp" },
+];
+
+const AVATARS = ["/images/fresh/cuy-tabla.webp", "/images/fresh/cuy-crema.webp", "/images/fresh/cuy-tabla-2.webp", "/images/fresh/cuy-balanza.webp"];
+
 export default function Hero() {
     return (
-        <section className="relative isolate overflow-hidden bg-primary-dark text-white">
-            <Image
-                src="/images/home/granja-cuyes-reproductores-cusco.webp"
-                alt="Galpón de cuyes reproductores de la Granja Saosini en Layo, Cusco"
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover -z-20"
-            />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary-dark via-primary-dark/85 to-primary-dark/30" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary-dark via-transparent to-transparent" />
+        <section className="relative overflow-hidden bg-primary-dark text-white">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 md:pt-14 pb-10">
+                <div className="grid lg:grid-cols-2 gap-6 lg:gap-0 items-center">
+                    <div className="relative z-10 max-w-xl py-6">
+                        <p className="eyebrow text-secondary">Granja Saosini · Cusco, Perú</p>
+                        <h1 className="mt-5 text-[2.6rem] sm:text-6xl lg:text-[4.1rem] leading-[1.05] font-semibold text-white">
+                            Genética que rinde, <span className="text-secondary">criada a 4,100 m</span>
+                        </h1>
+                        <p className="mt-6 text-lg text-white/70 leading-relaxed">
+                            Cuyes reproductores seleccionados por peso, precocidad y prolificidad, directo de nuestros galpones a tu granja.
+                        </p>
+                        <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                            <Link href="/catalogo" className="btn-secondary px-7 py-3.5">
+                                Ver reproductores <ArrowRight className="w-4 h-4" />
+                            </Link>
+                            <Link href="/nosotros" className="btn-outline text-white border-white/25 hover:border-secondary hover:text-secondary px-7 py-3.5">
+                                Conoce la granja
+                            </Link>
+                        </div>
+                        <div className="mt-9 flex items-center gap-4">
+                            <div className="flex -space-x-3">
+                                {AVATARS.map((src) => (
+                                    <span key={src} className="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-primary-dark">
+                                        <Image src={src} alt="" fill sizes="44px" className="object-cover" />
+                                    </span>
+                                ))}
+                            </div>
+                            <p className="text-sm leading-tight">
+                                <span className="block font-semibold text-white">+640 mil vistas en YouTube</span>
+                                <span className="text-white/55">Productores de todo el Perú aprenden con nosotros</span>
+                            </p>
+                        </div>
+                    </div>
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-14 md:pt-32 md:pb-20">
-                <div className="max-w-2xl">
-                    <p className="eyebrow text-secondary">Granja Saosini · Cusco, Perú</p>
-                    <h1 className="mt-6 text-4xl sm:text-5xl lg:text-[4.25rem] leading-[1.05] text-white">
-                        Genética de cuyes criada a <em className="not-italic text-secondary">4,100 metros</em>
-                    </h1>
-                    <p className="mt-6 text-lg text-white/75 leading-relaxed max-w-xl">
-                        Reproductores seleccionados uno por uno por peso, precocidad y prolificidad. Animales rústicos
-                        que rinden en tu granja, con envíos a todo el sur del Perú y Lima.
-                    </p>
-                    <div className="mt-9 flex flex-col sm:flex-row gap-3">
-                        <Link href="/catalogo" className="btn-secondary text-primary-dark hover:text-white px-7 py-3.5">
-                            Ver reproductores <ArrowRight className="w-4 h-4" />
-                        </Link>
-                        <Link href="/nosotros" className="btn-outline text-white/90 border-white/30 hover:border-white hover:text-white px-7 py-3.5">
-                            Conoce la granja
-                        </Link>
+                    <div className="relative aspect-[3/2] lg:-mr-24 lg:scale-110 lg:origin-left">
+                        <Image
+                            src="/images/fresh/hero-letra-s.webp"
+                            alt=""
+                            fill
+                            priority
+                            sizes="(max-width: 1024px) 100vw, 60vw"
+                            className="object-cover [mask-image:radial-gradient(ellipse_75%_75%_at_60%_50%,black_55%,transparent_100%)]"
+                        />
+                        {/* Real photo from the farm over the artwork */}
+                        <figure className="absolute left-[6%] bottom-[6%] w-[44%] rounded-2xl overflow-hidden ring-4 ring-primary-dark shadow-2xl shadow-black/50">
+                            <div className="relative aspect-[4/3]">
+                                <Image src="/images/fresh/cuy-tabla.webp" alt="Cuy reproductor de la Granja Saosini" fill sizes="(max-width: 1024px) 45vw, 25vw" className="object-cover" />
+                            </div>
+                            <figcaption className="bg-deep px-3 py-2 text-[11px] sm:text-xs text-white/80 flex items-center gap-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-secondary" /> Foto real · Granja Saosini, Layo
+                            </figcaption>
+                        </figure>
                     </div>
                 </div>
 
-                <dl className="mt-16 md:mt-24 grid grid-cols-2 md:grid-cols-4 border-t border-white/15">
-                    {TRUST_STATS.map((s, i) => (
-                        <div key={s.label} className={`pt-6 pb-2 ${i % 2 === 1 ? "pl-6" : ""} md:pl-6 md:first:pl-0 ${i > 0 ? "md:border-l md:border-white/15" : ""}`}>
-                            <dt className="sr-only">{s.label}</dt>
-                            <dd className="font-display text-3xl md:text-4xl text-white">{s.value}</dd>
-                            <dd className="mt-1 text-xs uppercase tracking-[0.18em] text-white/55">{s.label}</dd>
-                        </div>
+                <ul className="mt-8 lg:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-px rounded-2xl overflow-hidden border border-white/10 bg-white/10">
+                    {FEATURES.map(({ Icon, title, text }) => (
+                        <li key={title} className="bg-deep/90 px-4 py-5 sm:px-6 flex items-center gap-3 sm:gap-4">
+                            <span className="shrink-0 w-11 h-11 rounded-full bg-secondary/15 text-secondary flex items-center justify-center">
+                                <Icon className="w-5 h-5" />
+                            </span>
+                            <span className="min-w-0">
+                                <span className="block text-sm font-semibold text-white">{title}</span>
+                                <span className="block text-xs text-white/55">{text}</span>
+                            </span>
+                        </li>
                     ))}
-                </dl>
+                </ul>
             </div>
         </section>
     );
